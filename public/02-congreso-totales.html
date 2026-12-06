@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Congreso 2026 · Resultados totales · Informe 29N</title>
+<style>
+:root {
+  --paper: #f3f0e8;
+  --ink: #151515;
+  --muted: #5f5f5f;
+  --line: #d9d4c9;
+  --soft: #f7f5ef;
+  --left: #b3261e;
+  --reg: #2a9d8f;
+  --right: #0556a1;
+  --pos: #1f6f43;
+  --neg: #a4262c;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.58; -webkit-text-size-adjust: 100%;
+}
+.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 22px 72px; }
+.paper { background: #fff; padding: clamp(22px, 4vw, 52px); border-top: 6px solid var(--ink); }
+.kicker { margin: 0 0 10px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+h1, h2, h3 { font-family: "Poppins", "Open Sans", system-ui, sans-serif; line-height: 1.08; letter-spacing: -.03em; margin: 0; }
+h1 { font-size: clamp(34px, 6vw, 62px); max-width: 17ch; }
+.deck { max-width: 72ch; margin: 18px 0 0; color: #3b3b3b; font-size: clamp(16px, 2vw, 20px); }
+.meta { margin: 20px 0 0; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+h2 { margin: 54px 0 14px; padding-top: 14px; border-top: 3px solid var(--ink); font-size: clamp(24px, 3.4vw, 34px); }
+h2 .num { color: var(--muted); font-weight: 500; margin-right: .35em; }
+h3 { margin: 28px 0 10px; font-size: 21px; letter-spacing: -.015em; }
+p { margin: 0 0 14px; }
+.lede { font-size: 18px; max-width: 76ch; }
+.small { color: var(--muted); font-size: 12px; line-height: 1.5; }
+.keys { margin: 26px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.keys li { position: relative; padding: 13px 16px 13px 42px; border: 1px solid var(--line); background: var(--soft); }
+.keys li::before { content: counter(key); counter-increment: key; position: absolute; left: 13px; top: 13px; width: 20px; height: 20px; display: grid; place-items: center; background: var(--ink); color: #fff; font-size: 11px; font-weight: 800; }
+.keys { counter-reset: key; }
+.keys strong { font-family: "Poppins", "Open Sans", sans-serif; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 24px 0 6px; }
+.kpi { padding: 14px 14px 15px; border-top: 4px solid var(--ink); background: var(--soft); }
+.kpi .big { display: block; font-family: "Poppins", "Open Sans", sans-serif; font-size: clamp(26px, 4vw, 40px); font-weight: 700; line-height: 1; letter-spacing: -.04em; }
+.kpi .lbl { display: block; margin-top: 7px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.kpi .delta { display: block; margin-top: 5px; font-size: 12px; font-weight: 700; }
+.kpi .delta.pos { color: var(--pos); }
+.kpi .delta.neg { color: var(--neg); }
+.note { padding: 12px 14px; border-left: 4px solid var(--ink); background: var(--soft); color: #3b3b3b; font-size: 12.5px; }
+.table-wrap { overflow-x: auto; margin: 14px 0 0; border: 1px solid var(--line); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { padding: 9px 10px; border-bottom: 1px solid #ece8df; text-align: left; vertical-align: middle; }
+th { position: sticky; top: 0; z-index: 1; background: #f0ede5; color: #3f3f3f; font-size: 10px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+tbody tr:hover { background: #fbfaf6; }
+tr.muted { color: #686868; background: #fcfbf7; }
+tr.total { background: #f0ede5; border-top: 2px solid var(--ink); }
+tr.total td { font-weight: 800; }
+td.strong { font-weight: 800; }
+.party { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.party .dot { width: 10px; height: 10px; flex: 0 0 auto; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+.party strong { display: block; font-size: 13px; line-height: 1.2; }
+.party .sub { display: block; color: var(--muted); font-size: 10px; line-height: 1.25; margin-top: 2px; }
+.pos { color: var(--pos); }
+.neg { color: var(--neg); }
+.seat-compare { margin: 18px 0 8px; padding: 16px 16px 10px; background: var(--soft); border: 1px solid var(--line); }
+.seat-row { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: center; margin-bottom: 12px; }
+.seat-year { font-family: "Poppins", "Open Sans", sans-serif; font-weight: 700; font-size: 14px; }
+.seat-bar { position: relative; display: flex; height: 38px; background: #e9e5db; overflow: visible; }
+.seg { display: flex; align-items: center; justify-content: center; gap: 4px; color: #fff; min-width: 0; overflow: hidden; white-space: nowrap; }
+.seg b { font-size: 14px; }
+.seg small { font-size: 9px; opacity: .9; text-transform: uppercase; letter-spacing: .04em; }
+.seg-left { background: var(--left); }
+.seg-reg { background: var(--reg); }
+.seg-right { background: var(--right); }
+.majority-line { position: absolute; left: 50.2857%; top: -7px; bottom: -7px; width: 2px; background: #111; }
+.majority-line::after { content: "176"; position: absolute; top: -17px; left: 4px; font-size: 9px; font-weight: 800; color: #111; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 10px; color: var(--muted); font-size: 11px; }
+.legend i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; vertical-align: -1px; }
+.var-chart { margin: 18px 0 4px; padding: 14px 14px 8px; border: 1px solid var(--line); background: #fff; }
+.var-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) 78px; gap: 10px; align-items: center; padding: 5px 0; }
+.var-label { font-size: 12px; font-weight: 700; text-align: right; }
+.var-track { position: relative; height: 14px; background: #f0ede5; }
+.vzero { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: #777; }
+.vbar { position: absolute; top: 0; bottom: 0; }
+.vbar.pos { background: var(--pos); }
+.vbar.neg { background: var(--neg); }
+.var-value { font-size: 12px; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.mini { font-size: 12px; border: 1px solid var(--line); }
+.mini th, .mini td { padding: 7px 8px; }
+details { margin: 18px 0 0; border: 1px solid var(--line); background: #fff; }
+summary { cursor: pointer; padding: 12px 14px; font-weight: 800; font-size: 13px; }
+details .inner { padding: 0 14px 14px; }
+footer { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+@media (max-width: 900px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .wrap { padding: 12px 10px 48px; }
+  .paper { padding: 20px 14px 32px; }
+  .kpis { grid-template-columns: 1fr 1fr; gap: 7px; }
+  .kpi .big { font-size: 26px; }
+  .var-row { grid-template-columns: 96px minmax(0, 1fr) 64px; gap: 6px; }
+  .var-label { font-size: 10px; }
+  .var-value { font-size: 10px; }
+  .seat-row { grid-template-columns: 36px minmax(0, 1fr); }
+  .seg small { display: none; }
+  table { font-size: 11px; }
+  th, td { padding: 7px 6px; }
+}
+@media print {
+  body { background: #fff; }
+  .wrap { max-width: none; padding: 0; }
+  .paper { padding: 0; border-top: 0; }
+  .btn, details[open] summary { display: none; }
+  h2 { break-after: avoid; }
+  .table-wrap { overflow: visible; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<main class="paper">
+  <p class="kicker">29N · Congreso · Resultados provisionales</p>
+  <h1>La derecha cruza la mayoría absoluta y el espacio de Frente Amplio se hunde</h1>
+  <p class="deck">El PP gana las elecciones, pero la mayoría de la derecha se construye sobre el auge de VOX y de los partidos regionalistas. Frente Amplio pierde 1,14 millones de votos y 18 escaños respecto a Sumar en 2023.</p>
+  <p class="meta">Actualizado el 5 de diciembre de 2026 · 99,99 % escrutado (61.031 de 61.033 mesas) · Datos provisionales sin voto exterior (CERA) · Elaboración: Leire Olmeda</p>
+
+  <h2><span class="num">2.</span>Resultados totales</h2>
+  <p class="lede">La participación sube con fuerza, pero el voto nuevo no se reparte por igual. La derecha gana 2,61 millones de votos y la izquierda pierde 0,79 millones. El resultado no se explica solo por quién se queda en casa: cambia el peso relativo de cada bloque y el sistema electoral convierte el 49,1 % de voto de la derecha en el 53,1 % de los escaños.</p>
+
+  <p class="kicker" style="margin-top:26px">Las seis claves</p>
+  <ol class="keys">
+    <li><strong>La derecha tiene mayoría absoluta.</strong> PP, UPN-PP y VOX suman <strong>186 escaños</strong>, diez por encima de los 176 necesarios, con <strong>13,88 millones de votos (49,1 %)</strong>. La izquierda (PSOE + FA) cae a <strong>129 escaños</strong> y <strong>10,08 millones de votos (35,6 %)</strong>.</li>
+    <li><strong>El PP gana, pero no crece en porcentaje.</strong> Pasa de 8,10 a 9,20 millones de votos (+13,6 %) y se queda en el <strong>32,5 %</strong>, prácticamente el mismo peso que en 2023 (32,8 %). En la serie homogénea pierde cuatro escaños (de 136 a 132); UPN-PP se mantiene en 2. En conjunto, PP+UPN-PP pierde cuatro escaños.</li>
+    <li><strong>VOX es el gran beneficiario.</strong> Suma <strong>1,50 millones de votos más (+49,0 %)</strong>, pasa del 12,4 % al <strong>16,1 %</strong> y de 33 a <strong>52 escaños</strong>. Es el mayor crecimiento absoluto de toda la tabla.</li>
+    <li><strong>Frente Amplio se hunde.</strong> Con 1,91 millones de votos (<strong>6,7 %</strong>) y <strong>13 escaños</strong>, queda muy lejos de los 3,04 millones (12,3 %) y 31 escaños de Sumar en 2023: <strong>−1,14 millones de votos (−37,3 %) y −18 escaños</strong>.</li>
+    <li><strong>Los regionalistas ganan peso.</strong> ERC, Junts, EH Bildu, Adelante Andalucía, BNG, EAJ-PNV y CCa suman <strong>3,01 millones de votos (10,6 %)</strong> y <strong>35 escaños</strong>, frente a 1,75 millones (7,1 %) y 27 escaños en 2023. ERC (+82,3 %), BNG (+86,4 %) y EH Bildu (+53,4 %) lideran la subida.</li>
+    <li><strong>Más fragmentación.</strong> «Otros» pasa de 600.000 a 970.000 votos. SALF, con 462.618 votos (1,6 %), es la principal fuerza fuera de los bloques. El voto en blanco crece un 78,7 %.</li>
+  </ol>
+
+  <div class="kpis">
+    <div class="kpi"><span class="big">79,5 %</span><span class="lbl">Participación</span><span class="delta pos">+9,1 pp</span></div>
+    <div class="kpi"><span class="big">186</span><span class="lbl">Escaños de la derecha</span><span class="delta pos">+15 vs. 2023 · mayoría absoluta</span></div>
+    <div class="kpi"><span class="big">129</span><span class="lbl">Escaños de la izquierda</span><span class="delta neg">−23 vs. 2023</span></div>
+    <div class="kpi"><span class="big">13</span><span class="lbl">Escaños de Frente Amplio</span><span class="delta neg">−18 · -37,3 % votos</span></div>
+  </div>
+
+  <h2><span class="num">2.1</span>La composición del Congreso</h2>
+  <p>Cada barra representa los 350 escaños. La línea negra marca la mayoría absoluta (176). La derecha supera esa línea sin necesidad de los partidos regionalistas; la izquierda, en cambio, queda 47 escaños por debajo.</p>
+  <div class="seat-compare">
+    
+      <div class="seat-row">
+        <div class="seat-year">2026</div>
+        <div class="seat-bar" role="img" aria-label="2026: izquierda 129, regionalistas 35, derecha 186">
+          <span class="seg seg-left" style="width:36.8571%"><b>129</b><small>izq.</small></span>
+          <span class="seg seg-reg" style="width:10.0000%"><b>35</b><small>reg.</small></span>
+          <span class="seg seg-right" style="width:53.1429%"><b>186</b><small>dcha.</small></span>
+          <span class="majority-line" title="Mayoría absoluta: 176 escaños"></span>
+        </div>
+      </div>
+    
+      <div class="seat-row">
+        <div class="seat-year">2023</div>
+        <div class="seat-bar" role="img" aria-label="2023: izquierda 152, regionalistas 27, derecha 171">
+          <span class="seg seg-left" style="width:43.4286%"><b>152</b><small>izq.</small></span>
+          <span class="seg seg-reg" style="width:7.7143%"><b>27</b><small>reg.</small></span>
+          <span class="seg seg-right" style="width:48.8571%"><b>171</b><small>dcha.</small></span>
+          <span class="majority-line" title="Mayoría absoluta: 176 escaños"></span>
+        </div>
+      </div>
+    <div class="legend">
+      <span><i style="background:var(--left)"></i>Izquierda: PSOE 116 + FA 13</span>
+      <span><i style="background:var(--reg)"></i>Regionalistas: ERC 11 · EH Bildu 7 · Junts 5 · AA 4 · BNG 3 · PNV 3 · CCa 2</span>
+      <span><i style="background:var(--right)"></i>Derecha: PP 132 + VOX 52 + UPN-PP 2</span>
+    </div>
+  </div>
+  <p class="small">En 2023: izquierda 152 (PSOE 121 + Sumar 31), regionalistas 27 y derecha 171 (PP 136 + VOX 33 + UPN-PP 2, en la serie homogénea; los totales oficiales fueron PP 137 y UPN 1). La mayoría absoluta son 176 escaños.</p>
+
+  <h2><span class="num">2.2</span>Voto y escaños, candidatura a candidatura</h2>
+  <p>Se incluyen las candidaturas con representación en 2026 o en 2023. El resto se agrupa en «Otros». Los porcentajes se calculan sobre votos válidos; el voto en blanco se muestra aparte para que las filas sumen el total.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Candidatura</th>
+          <th class="num">Votos 2026</th>
+          <th class="num">% 2026</th>
+          <th class="num">Esc. 2026</th>
+          <th class="num">Votos 2023</th>
+          <th class="num">% 2023</th>
+          <th class="num">Esc. 2023</th>
+          <th class="num">Δ votos</th>
+          <th class="num">Δ votos %</th>
+          <th class="num">Δ esc.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="cand"><span class="party"><span class="dot" style="background:#0556a1"></span><span><strong>PP</strong></span></span></td><td class="num">9.203.551</td><td class="num">32,53 %</td><td class="num strong">132</td><td class="num">8.102.360</td><td class="num">32,82 %</td><td class="num">136</td><td class="num pos">+1.101.191</td><td class="num pos">+13,6 %</td><td class="num neg">-4</td></tr>
+<tr><td class="cand"><span class="party"><span class="dot" style="background:#e11318"></span><span><strong>PSOE</strong></span></span></td><td class="num">8.168.941</td><td class="num">28,88 %</td><td class="num strong">116</td><td class="num">7.820.431</td><td class="num">31,68 %</td><td class="num">121</td><td class="num pos">+348.510</td><td class="num pos">+4,5 %</td><td class="num neg">-5</td></tr>
+<tr><td class="cand"><span class="party"><span class="dot" style="background:#1ec118"></span><span><strong>VOX</strong></span></span></td><td class="num">4.555.225</td><td class="num">16,10 %</td><td class="num strong">52</td><td class="num">3.056.695</td><td class="num">12,38 %</td><td class="num">33</td><td class="num pos">+1.498.530</td><td class="num pos">+49,0 %</td><td class="num pos">+19</td></tr>
+<tr><td class="cand"><span class="party"><span class="dot" style="background:#b8d856"></span><span><strong>Frente Amplio</strong><span class="sub">2023: Sumar</span></span></span></td><td class="num">1.907.851</td><td class="num">6,74 %</td><td class="num strong">13</td><td class="num">3.044.234</td><td class="num">12,33 %</td><td class="num">31</td><td class="num neg">-1.136.383</td><td class="num neg">-37,3 %</td><td class="num neg">-18</td></tr>
+<tr><td class="cand"><span class="party"><span class="dot" style="background:#ff4d5a"></span><span><strong>ERC</strong></span></span></td><td class="num">849.520</td><td class="num">3,00 %</td><td class="num strong">11</td><td class="num">466.013</td><td class="num">1,89 %</td><td class="num">7</td><td class="num pos">+383.507</td><td class="num pos">+82,3 %</td><td class="num pos">+4</td></tr>
+<tr><td class="cand"><span class="party"><span class="dot" style="background:#8cb500"></span><span><strong>EH Bildu</strong></span></span></td><td class="num">514.281</td><td class="num">1,82 %</td><td class="num strong">7</td><td class="num">335.170</td><td class="num">1,36 %</td><td class="num">6</td><td class="num pos">+179.111</td><td class="num pos">+53,4 %</td><td class="num pos">+1</td></tr>
+<tr><td class="cand"><span class="party"><span class="dot" style="background:#00c5b3"></span><span><strong>Junts</strong></span></span></td><td class="num">428.895</td><td class="num">1,52 %</td><td class="num strong">5</td><td class="num">395.454</td><td class="num">1,60 %</td><td class="num">7</td><td class="num pos">+33.441</td><td class="num pos">+8,5 %</td><td class="num neg">-2</td></tr>
+<tr><td class="cand"><span class="party"><span class="dot" style="background:#24c87f"></span><span><strong>Adelante Andalucía</strong><span class="sub">2023: solo Cádiz</span></span></span></td><td class="num">541.427</td><td class="num">1,91 %</td><td class="num strong">4</td><td class="num">9.189</td><td class="num">0,04 %</td><td class="num">0</td><td class="num pos">+532.238</td><td class="num pos">+5792,1 %</td><td class="num pos">+4</td></tr>
+<tr><td class="cand"><span class="party"><span class="dot" style="background:#76b2e1"></span><span><strong>BNG</strong></span></span></td><td class="num">287.072</td><td class="num">1,01 %</td><td class="num strong">3</td><td class="num">153.974</td><td class="num">0,62 %</td><td class="num">1</td><td class="num pos">+133.098</td><td class="num pos">+86,4 %</td><td class="num pos">+2</td></tr>
+<tr><td class="cand"><span class="party"><span class="dot" style="background:#288a59"></span><span><strong>EAJ-PNV</strong></span></span></td><td class="num">257.067</td><td class="num">0,91 %</td><td class="num strong">3</td><td class="num">277.212</td><td class="num">1,12 %</td><td class="num">5</td><td class="num neg">-20.145</td><td class="num neg">-7,3 %</td><td class="num neg">-2</td></tr>
+<tr><td class="cand"><span class="party"><span class="dot" style="background:#e8c900"></span><span><strong>Coalición Canaria</strong></span></span></td><td class="num">129.066</td><td class="num">0,46 %</td><td class="num strong">2</td><td class="num">116.374</td><td class="num">0,47 %</td><td class="num">1</td><td class="num pos">+12.692</td><td class="num pos">+10,9 %</td><td class="num pos">+1</td></tr>
+<tr><td class="cand"><span class="party"><span class="dot" style="background:#2f6f9f"></span><span><strong>UPN-PP</strong><span class="sub">2023: UPN + PP (Navarra)</span></span></span></td><td class="num">118.540</td><td class="num">0,42 %</td><td class="num strong">2</td><td class="num">109.302</td><td class="num">0,44 %</td><td class="num">2</td><td class="num pos">+9.238</td><td class="num pos">+8,5 %</td><td class="num ">+0</td></tr>
+<tr class="muted"><td class="cand"><span class="party"><span class="dot" style="background:#8d8d8d"></span><span><strong>Otros</strong></span></span></td><td class="num">969.871</td><td class="num">3,43 %</td><td class="num strong">0</td><td class="num">599.988</td><td class="num">2,43 %</td><td class="num">0</td><td class="num pos">+369.883</td><td class="num pos">+61,6 %</td><td class="num ">+0</td></tr>
+<tr class="muted"><td class="cand"><span class="party"><span class="dot" style="background:#d8d5ce"></span><span><strong>Votos en blanco</strong></span></span></td><td class="num">359.232</td><td class="num">1,27 %</td><td class="num strong">0</td><td class="num">200.971</td><td class="num">0,81 %</td><td class="num">0</td><td class="num pos">+158.261</td><td class="num pos">+78,7 %</td><td class="num ">+0</td></tr>
+        <tr class="total">
+          <td><strong>Total votos válidos</strong></td>
+          <td class="num strong">28.290.539</td>
+          <td class="num strong">100,00 %</td>
+          <td class="num strong">350</td>
+          <td class="num strong">24.687.367</td>
+          <td class="num strong">100,00 %</td>
+          <td class="num strong">350</td>
+          <td class="num strong">+3.603.172</td>
+          <td class="num strong">+14,6 %</td>
+          <td class="num strong">0</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small"><strong>Cómo leer la tabla.</strong> La variación de votos es (votos 2026 − votos 2023) / votos 2023, tal como se ha definido para todo el informe. No es la variación en puntos porcentuales. Para que la comparación PP / UPN-PP sea homogénea, el PP de 2023 excluye Navarra (57.128 votos y 1 escaño), que se suman a UPN en la fila UPN-PP; el total oficial del PP en 2023 fue 8.160.837. Escaños 2026: D'Hondt con el reparto provincial del RD 806/2026. Escaños 2023: calculados con los votos de mesa + CERA; coinciden con los proclamados (137 PP / 121 PSOE), con el escaño del PP navarro reasignado a UPN-PP. Adelante Andalucía solo se presentó en Cádiz en 2023, así que su variación no es comparable.</p>
+
+  <h2><span class="num">2.3</span>Quién gana y quién pierde votos</h2>
+  <p>Variación relativa de votos respecto a 2023. La escala se limita a ±100 % para que se vean las candidaturas pequeñas; Adelante Andalucía queda fuera del gráfico porque en 2023 solo concurrió en Cádiz y su variación (+5.792 %) no es homogénea.</p>
+  <div class="var-chart">
+    <div class="var-row"><div class="var-label">BNG</div><div class="var-track"><span class="vzero"></span><span class="vbar pos" style="left:50%;width:43.221%"></span></div><div class="var-value pos">+86,4 %</div></div>
+<div class="var-row"><div class="var-label">ERC</div><div class="var-track"><span class="vzero"></span><span class="vbar pos" style="left:50%;width:41.148%"></span></div><div class="var-value pos">+82,3 %</div></div>
+<div class="var-row"><div class="var-label">Otros</div><div class="var-track"><span class="vzero"></span><span class="vbar pos" style="left:50%;width:30.824%"></span></div><div class="var-value pos">+61,6 %</div></div>
+<div class="var-row"><div class="var-label">EH Bildu</div><div class="var-track"><span class="vzero"></span><span class="vbar pos" style="left:50%;width:26.719%"></span></div><div class="var-value pos">+53,4 %</div></div>
+<div class="var-row"><div class="var-label">VOX</div><div class="var-track"><span class="vzero"></span><span class="vbar pos" style="left:50%;width:24.512%"></span></div><div class="var-value pos">+49,0 %</div></div>
+<div class="var-row"><div class="var-label">PP</div><div class="var-track"><span class="vzero"></span><span class="vbar pos" style="left:50%;width:6.795%"></span></div><div class="var-value pos">+13,6 %</div></div>
+<div class="var-row"><div class="var-label">Coalición Canaria</div><div class="var-track"><span class="vzero"></span><span class="vbar pos" style="left:50%;width:5.453%"></span></div><div class="var-value pos">+10,9 %</div></div>
+<div class="var-row"><div class="var-label">Junts</div><div class="var-track"><span class="vzero"></span><span class="vbar pos" style="left:50%;width:4.228%"></span></div><div class="var-value pos">+8,5 %</div></div>
+<div class="var-row"><div class="var-label">UPN-PP</div><div class="var-track"><span class="vzero"></span><span class="vbar pos" style="left:50%;width:4.226%"></span></div><div class="var-value pos">+8,5 %</div></div>
+<div class="var-row"><div class="var-label">PSOE</div><div class="var-track"><span class="vzero"></span><span class="vbar pos" style="left:50%;width:2.228%"></span></div><div class="var-value pos">+4,5 %</div></div>
+<div class="var-row"><div class="var-label">EAJ-PNV</div><div class="var-track"><span class="vzero"></span><span class="vbar neg" style="left:46.366%;width:3.634%"></span></div><div class="var-value neg">-7,3 %</div></div>
+<div class="var-row"><div class="var-label">Frente Amplio</div><div class="var-track"><span class="vzero"></span><span class="vbar neg" style="left:31.335%;width:18.665%"></span></div><div class="var-value neg">-37,3 %</div></div>
+  </div>
+  <p class="small">El gráfico muestra la variación sobre los votos de 2023 de cada candidatura, no sobre el total. Un partido puede subir en votos y bajar en porcentaje si la participación crece más que él: es lo que le ocurre al PSOE (+4,5 % de votos, −2,8 puntos de cuota).</p>
+
+  <h2><span class="num">2.4</span>Los tres bloques</h2>
+  <p>La suma por bloques permite ver el efecto conjunto. La izquierda y la derecha son las categorías definidas para este informe (PSOE + FA y PP + UPN-PP + VOX); los partidos regionalistas se contabilizan aparte, aunque algunos formen parte del espacio de la izquierda en sus territorios.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Bloque</th>
+          <th class="num">Votos 2026</th>
+          <th class="num">% 2026</th>
+          <th class="num">Esc. 2026</th>
+          <th class="num">Votos 2023</th>
+          <th class="num">% 2023</th>
+          <th class="num">Esc. 2023</th>
+          <th class="num">Δ votos</th>
+          <th class="num">Δ votos %</th>
+          <th class="num">Δ esc.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="party"><span class="dot" style="background:#b3261e"></span><span><strong>Izquierda</strong><span class="sub">PSOE + FA</span></span></span></td><td class="num">10.076.792</td><td class="num">35,62 %</td><td class="num strong">129</td><td class="num">10.864.665</td><td class="num">44,01 %</td><td class="num">152</td><td class="num neg">-787.873</td><td class="num neg">-7,3 %</td><td class="num neg">-23</td></tr>
+<tr><td><span class="party"><span class="dot" style="background:#2a9d8f"></span><span><strong>Regionalistas</strong><span class="sub">ERC, Junts, EH Bildu, AA, BNG, PNV, CCa</span></span></span></td><td class="num">3.007.328</td><td class="num">10,63 %</td><td class="num strong">35</td><td class="num">1.753.386</td><td class="num">7,10 %</td><td class="num">27</td><td class="num pos">+1.253.942</td><td class="num pos">+71,5 %</td><td class="num pos">+8</td></tr>
+<tr><td><span class="party"><span class="dot" style="background:#0556a1"></span><span><strong>Derecha</strong><span class="sub">PP + UPN-PP + VOX</span></span></span></td><td class="num">13.877.316</td><td class="num">49,05 %</td><td class="num strong">186</td><td class="num">11.268.357</td><td class="num">45,64 %</td><td class="num">171</td><td class="num pos">+2.608.959</td><td class="num pos">+23,2 %</td><td class="num pos">+15</td></tr>
+<tr><td><span class="party"><span class="dot" style="background:#8d8d8d"></span><span><strong>Otros</strong><span class="sub">Resto de candidaturas</span></span></span></td><td class="num">969.871</td><td class="num">3,43 %</td><td class="num strong">0</td><td class="num">599.988</td><td class="num">2,43 %</td><td class="num">0</td><td class="num pos">+369.883</td><td class="num pos">+61,6 %</td><td class="num ">+0</td></tr>
+<tr><td><span class="party"><span class="dot" style="background:#d8d5ce"></span><span><strong>Blanco</strong><span class="sub">Votos en blanco</span></span></span></td><td class="num">359.232</td><td class="num">1,27 %</td><td class="num strong">0</td><td class="num">200.971</td><td class="num">0,81 %</td><td class="num">0</td><td class="num pos">+158.261</td><td class="num pos">+78,7 %</td><td class="num ">+0</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">La suma de los cinco bloques es el total de votos válidos. «Otros» incluye las candidaturas sin representación; «Blanco» es el voto en blanco. Los escaños de los bloques suman 350.</p>
+
+  <h2><span class="num">2.5</span>Qué hay dentro de «Otros»</h2>
+  <p>«Otros» no es un partido: es el resto de candidaturas. En 2026 está dominado por SALF; en 2023, por PACMA y la CUP. Estas son las principales fuerzas de la categoría.</p>
+  <div class="grid2">
+    <div>
+      <h3>Otros en 2026</h3>
+      <table class="mini"><thead><tr><th>Candidatura</th><th class="num">Votos</th><th class="num">%</th></tr></thead><tbody><tr><td>SALF</td><td class="num">462.618</td><td class="num">1,64 %</td></tr>
+<tr><td>PODEMOS</td><td class="num">91.671</td><td class="num">0,32 %</td></tr>
+<tr><td>FO</td><td class="num">89.512</td><td class="num">0,32 %</td></tr>
+<tr><td>PACMA</td><td class="num">83.764</td><td class="num">0,30 %</td></tr>
+<tr><td>ALHORA</td><td class="num">54.128</td><td class="num">0,19 %</td></tr>
+<tr><td>D21</td><td class="num">53.262</td><td class="num">0,19 %</td></tr>
+<tr><td>PCTE</td><td class="num">23.211</td><td class="num">0,08 %</td></tr>
+<tr><td>MUNDO+JUSTO</td><td class="num">21.420</td><td class="num">0,08 %</td></tr></tbody></table>
+    </div>
+    <div>
+      <h3>Otros en 2023</h3>
+      <table class="mini"><thead><tr><th>Candidatura</th><th class="num">Votos</th><th class="num">%</th></tr></thead><tbody><tr><td>PACMA</td><td class="num">169.588</td><td class="num">0,69 %</td></tr>
+<tr><td>CUP-PR</td><td class="num">99.646</td><td class="num">0,40 %</td></tr>
+<tr><td>FO</td><td class="num">47.446</td><td class="num">0,19 %</td></tr>
+<tr><td>NC-bc</td><td class="num">45.624</td><td class="num">0,18 %</td></tr>
+<tr><td>PDeCAT-E-CiU</td><td class="num">32.054</td><td class="num">0,13 %</td></tr>
+<tr><td>RECORTES CERO</td><td class="num">23.669</td><td class="num">0,10 %</td></tr>
+<tr><td>PUM+J</td><td class="num">23.336</td><td class="num">0,09 %</td></tr>
+<tr><td>U.P.L.</td><td class="num">23.201</td><td class="num">0,09 %</td></tr></tbody></table>
+    </div>
+  </div>
+
+  <h2><span class="num">2.6</span>Metodología y cautelas</h2>
+  <details>
+    <summary>Ver notas metodológicas, fuentes y definiciones</summary>
+    <div class="inner">
+      <p><strong>Fuente.</strong> Ministerio del Interior, resultados provisionales del 29N de 2026 (99,99 % escrutado; 61.031 de 61.033 mesas) y resultados de las generales del 23J de 2023. Los datos de 2026 no incluyen el voto exterior (CERA); los de 2023 se han reconstruido con las mesas y las filas provinciales de CERA, de modo que reproducen los totales oficiales.</p>
+      <p><strong>Frente Amplio.</strong> En 2026 se suman la agrupación Frente Amplio (que incluye FA, CHA, ARAMÉS, Comuns-Front Ampli, FA-Fronte Ampla y FA-Fronte Zabala), Compromís y UPC. En 2023 se compara con Sumar, que integraba a Sumar, Compromís, Comuns, CHA, Més y el resto de la coalición. Los escaños se suman candidatura a candidatura, sin simular una candidatura única.</p>
+      <p><strong>Bloques.</strong> Izquierda = PSOE + Frente Amplio. Derecha = PP + UPN-PP + VOX. Regionalistas = ERC, Junts, EH Bildu, Adelante Andalucía, BNG, EAJ-PNV y CCa. No es una clasificación ideológica exhaustiva: es la segmentación acordada para este informe. Por eso ERC, EH Bildu, BNG o Adelante Andalucía no están dentro de «izquierda».</p>
+      <p><strong>Porcentajes.</strong> Sobre votos válidos (incluyen el voto en blanco). La participación se calcula sobre el censo residente en España, sin CERA, para que 2023 y 2026 sean comparables: 70,4 % en 2023 y 79,5 % en 2026. Con el censo oficial de 2023 (incluido CERA) la participación fue del 66,59 %.</p>
+      <p><strong>Escaños.</strong> Los de 2026 se calculan con el método D'Hondt, umbral del 3 % de votos válidos y el reparto provincial del Real Decreto 806/2026 (BOE-A-2026-20742): Madrid 38, Cádiz 8 y el resto como en 2023. Los de 2023 se calculan con las mesas + CERA y reproducen los proclamados (137 PP, 121 PSOE, 33 VOX, 31 Sumar...); para la comparación con UPN-PP, el escaño del PP navarro se contabiliza en UPN-PP (136 PP + 2 UPN-PP). Al ser datos provisionales, algún escaño ajustado puede variar con el escrutinio definitivo y el voto exterior.</p>
+      <p><strong>Adelante Andalucía.</strong> En 2023 solo se presentó en Cádiz (9.189 votos con CERA). En 2026 concurre en toda Andalucía (541.427 votos). Su variación del +5.792 % es aritméticamente correcta pero no comparable; se excluye del gráfico de variaciones y se mantiene en la tabla con esta advertencia.</p>
+      <p><strong>Otros.</strong> Incluye todas las candidaturas que no tienen representación en 2026 ni en 2023. En 2026, SALF (462.618), Podemos (91.671), FO (89.512), PACMA (83.764), ALHORA (54.128) y D21 (53.262) son las principales. En 2023, PACMA (169.588), CUP-PR (99.646), FO (47.446) y NC-bc (45.624).</p>
+      <p><strong>Limitaciones.</strong> Son datos provisionales y agregados; no sustituyen al escrutinio general. Las correlaciones ecológicas de apartados posteriores describen patrones territoriales, no conducta individual. Las diferencias en votos absolutos están influidas por el tamaño de la circunscripción y de la población.</p>
+    </div>
+  </details>
+
+
+  <footer>
+    Fuente: Ministerio del Interior (resultados provisionales del 29N de 2026 y generales de 2023). Elaboración: Leire Olmeda.
+    Datos provisionales; no incluyen el voto exterior. Informe en construcción: este es el apartado 2 (Congreso, resultados totales).
+  </footer>
+</main>
+</div>
+
+
+<script src="assets/config.js"></script>
+<script src="assets/nav.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informes municipales · 29N 2026</title>
+<style>
+:root {
+  --paper:#f3f0e8; --ink:#151515; --muted:#5f5f5f; --line:#d9d4c9; --soft:#f7f5ef;
+  --left:#b3261e; --right:#0556a1; --pos:#1f6f43; --neg:#a4262c;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.58; }
+.wrap { max-width:1180px; margin:0 auto; padding:28px 22px 72px; }
+.paper { background:#fff; padding:clamp(22px,4vw,52px); border-top:6px solid var(--ink); }
+.kicker { margin:0 0 10px; color:var(--muted); font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+h1,h2,h3 { font-family:"Poppins","Open Sans",system-ui,sans-serif; line-height:1.08; letter-spacing:-.03em; margin:0; }
+h1 { font-size:clamp(32px,5.2vw,54px); max-width:24ch; }
+.deck { max-width:80ch; margin:18px 0 0; color:#3b3b3b; font-size:clamp(16px,2vw,19px); }
+.meta { margin:20px 0 0; padding-top:12px; border-top:1px solid var(--line); color:var(--muted); font-size:12px; }
+h2 { margin:42px 0 12px; padding-top:12px; border-top:3px solid var(--ink); font-size:clamp(22px,3vw,30px); }
+h3 { margin:22px 0 8px; font-size:20px; }
+p { margin:0 0 13px; }
+.small, .note { color:var(--muted); font-size:12px; line-height:1.5; }
+.picker { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto; gap:12px 16px; align-items:end; margin:24px 0 0; padding:16px; background:var(--soft); border:1px solid var(--line); }
+.picker label { display:block; color:var(--muted); font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; margin-bottom:5px; }
+.picker select { width:100%; max-width:420px; padding:9px 10px; border:1px solid var(--line); background:#fff; color:var(--ink); font:inherit; font-size:13px; }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:10px 14px; border:1px solid var(--ink); background:var(--ink); color:#fff; font:inherit; font-size:12px; font-weight:800; letter-spacing:.02em; cursor:pointer; white-space:nowrap; }
+.btn.secondary { background:#fff; color:var(--ink); }
+.btn:disabled { opacity:.45; cursor:not-allowed; }
+.picker-status { grid-column:1/-1; color:var(--muted); font-size:11px; min-height:1.4em; }
+.preview-head { display:flex; flex-wrap:wrap; gap:10px 20px; align-items:baseline; justify-content:space-between; margin:32px 0 12px; }
+.preview-head h2 { margin:0; border:0; padding:0; font-size:26px; }
+.preview-shell { overflow:auto; padding:20px 0 0; }
+#pdf-report { width:100%; max-width:none; margin:0 auto; background:#fff; color:#151515; padding:9mm 10mm; border:1px solid var(--line); box-shadow:0 12px 40px rgba(0,0,0,.08); font-size:10.5px; line-height:1.4; }
+#pdf-report h1 { font-size:26px; line-height:1.02; max-width:none; }
+#pdf-report h2 { font-size:16px; margin:14px 0 7px; padding-top:7px; border-top:2px solid #151515; }
+#pdf-report h3 { font-size:12px; margin:10px 0 5px; }
+.pdf-kicker { color:#5f5f5f; font-size:8px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; margin-bottom:6px; }
+.pdf-sub { margin:6px 0 0; color:#4a4a4a; font-size:11.5px; }
+.pdf-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin:9px 0 9px; }
+.pdf-kpi { padding:7px 8px; border-top:3px solid #151515; background:#f7f5ef; }
+.pdf-kpi .big { display:block; font-family:"Poppins","Open Sans",sans-serif; font-size:18px; font-weight:700; line-height:1; letter-spacing:-.04em; }
+.pdf-kpi .lbl { display:block; margin-top:4px; color:#5f5f5f; font-size:7px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
+table { width:100%; border-collapse:collapse; font-size:9.5px; font-variant-numeric:tabular-nums; }
+th,td { padding:4px 5px; border-bottom:1px solid #ece8df; text-align:left; vertical-align:middle; }
+th { background:#f0ede5; color:#3f3f3f; font-size:7px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; white-space:nowrap; }
+td.num,th.num { text-align:right; white-space:nowrap; }
+.pos { color:var(--pos); } .neg { color:var(--neg); }
+.party { display:inline-flex; align-items:center; gap:6px; }
+.party .dot { width:8px; height:8px; flex:0 0 auto; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(0,0,0,.15); }
+.party strong { display:block; font-size:9.5px; line-height:1.2; }
+.party .sub { display:block; color:#6a6a6a; font-size:7px; line-height:1.2; margin-top:1px; }
+.badge { display:inline-block; padding:1px 4px; font-size:7px; font-weight:800; letter-spacing:.03em; text-transform:uppercase; color:#fff; }
+.badge.left { background:var(--left); } .badge.right { background:var(--right); } .badge.none { background:#8d8d8d; }
+.pdf-section { break-inside:avoid; page-break-inside:avoid; }
+.pdf-map-section { break-before:page; page-break-before:always; }
+.pdf-heat-section { break-before:page; page-break-before:always; }
+.pdf-note { margin-top:5px; color:#5f5f5f; font-size:8px; line-height:1.35; }
+.pdf-foot { margin-top:12px; padding-top:6px; border-top:1px solid #d9d4c9; color:#5f5f5f; font-size:7.5px; }
+.corr-table { table-layout:fixed; }
+.corr-table th, .corr-table td { padding:3px 2px; }
+.corr-table th:first-child, .corr-table td:first-child { width:31mm; }
+.corr-table th:not(:first-child) { font-size:6px; line-height:1.08; white-space:normal; text-align:center; vertical-align:bottom; }
+.corr-table td.cell { text-align:center; font-weight:700; min-width:0; font-size:7px; }
+.corr-table td.blank { background:#f1f1f1; color:#aaa; }
+.pdf-map-grid { display:grid; grid-template-columns:1fr 1fr; gap:6mm; align-items:start; }
+.pdf-map-card { border:1px solid #e6e1d7; padding:5px; }
+.pdf-map-card canvas { display:block; width:100%; height:auto; aspect-ratio:700/520; background:#fff; touch-action:none; cursor:grab; }
+.map-legend { display:flex; flex-wrap:wrap; gap:2px 4px; margin-top:4px; color:#5f5f5f; font-size:6.5px; line-height:1.2; }
+.map-legend i { display:inline-block; width:10px; height:7px; margin-right:2px; vertical-align:middle; border:1px solid rgba(0,0,0,.08); }
+.map-controls { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:12px 0 0; }
+.map-controls[hidden] { display:none; }
+.map-controls span { color:var(--muted); font-size:10px; }
+.map-controls button { border:1px solid var(--line); background:#fff; color:var(--ink); width:30px; height:30px; font:inherit; font-size:16px; cursor:pointer; }
+.map-controls button:hover { background:var(--ink); color:#fff; }
+.pdf-empty { padding:14px; background:#f7f5ef; border:1px solid #d9d4c9; color:#5f5f5f; font-size:10px; }
+.error { padding:12px; border:1px solid #a4262c; background:#fff3f3; color:#7a1c22; font-size:12px; }
+@media (max-width: 760px) {
+  .picker { grid-template-columns:1fr; }
+  #pdf-report { width:100%; padding:16px; font-size:11px; }
+  .pdf-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .pdf-map-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="paper">
+  <p class="kicker">6 · Informes municipales · 29N 2026</p>
+  <h1>Un informe para cada municipio</h1>
+  <p class="deck">Elige una provincia y un municipio. La vista previa recoge los resultados locales, la simulación, un mapa de las secciones por voto al Frente Amplio y, en los municipios con diez o más secciones censales, el análisis socioeconómico del apartado 5. El PDF se genera en el navegador, sin descargar datos.</p>
+  <p class="meta">Elaboración: Leire Olmeda · Datos provisionales del 29N 2026 · Comparación con 2023</p>
+
+  <div class="picker">
+    <div>
+      <label for="prov-select">Provincia</label>
+      <select id="prov-select"><option value="">Cargando…</option></select>
+    </div>
+    <div>
+      <label for="muni-select">Municipio</label>
+      <select id="muni-select" disabled><option value="">Elige una provincia</option></select>
+    </div>
+    <div>
+      <button id="btn-pdf" class="btn" type="button" disabled>Descargar PDF</button>
+    </div>
+    <div id="pick-status" class="picker-status">Cargando el listado de municipios…</div>
+  </div>
+
+  <div class="preview-head">
+    <h2>Vista previa del informe</h2>
+    <span class="small">El PDF reproduce esta vista en A4 horizontal, sin los controles de la página.</span>
+  </div>
+  <div id="map-controls" class="map-controls" hidden>
+    <span>Mapa:</span>
+    <button id="map-zoom-in" type="button" title="Acercar">+</button>
+    <button id="map-zoom-out" type="button" title="Alejar">−</button>
+    <button id="map-reset" type="button" title="Ver todo">⟲</button>
+    <span>Rueda para acercar; arrastra para mover.</span>
+  </div>
+  <div class="preview-shell">
+    <div id="pdf-report">
+      <div class="pdf-empty">Selecciona una provincia y un municipio para ver el informe.</div>
+    </div>
+  </div>
+
+  <p class="small" style="margin-top:22px">Todos los informes incluyen el mapa municipal por secciones: % de voto al Frente Amplio y variación de votos respecto a 2023. Los municipios con menos de 10 secciones añaden solo resultados y simulación; los de 10 o más añaden además la tabla de correlaciones de Pearson. Las correlaciones son ecológicas y, en municipios pequeños, deben leerse con cautela. El mapa se puede ampliar con los botones, la rueda o arrastrando.</p>
+</div>
+</div>
+
+<script>
+const ASSETS = /\/borradores\//.test(location.pathname) ? "../assets" : "assets";
+const DATA_VERSION = "20261206b"; // Cambiar al regenerar los JSON para evitar caché antigua.
+const GOATCOUNTER_CODE = (window.REPORT_CONFIG && window.REPORT_CONFIG.goatcounterCode) || ""; // Se configura en assets/config.js.
+
+const INDS = [
+  { key: "renta_mediana_uc", label: "Renta med." },
+  { key: "renta_media_uc", label: "Renta media" },
+  { key: "gini", label: "Gini" },
+  { key: "p80_p20", label: "P80/P20" },
+  { key: "pct_debajo60_total", label: "≤60 %" },
+  { key: "pct_encima200_total", label: "≥200 %" },
+  { key: "pct_menores18", label: "<18" },
+  { key: "pct_mayores65", label: ">65" },
+  { key: "edad_media", label: "Edad" },
+  { key: "pct_poblacion_espanola", label: "% esp." },
+  { key: "pct_hogares_unipersonales", label: "Unipers." },
+  { key: "pct_estudios_superiores", label: "Estudios" },
+  { key: "tasa_paro_censal", label: "Paro" },
+  { key: "log_viviendas_alquiler_1000hab", label: "Alquiler (log)" },
+];
+const DEPS = [
+  { key: "pct_part26", label: "Participación" },
+  { key: "pct_fa26", label: "FA" },
+  { key: "pct_psoe26", label: "PSOE" },
+  { key: "pct_left26", label: "Izquierda" },
+  { key: "pct_vox26", label: "VOX" },
+  { key: "pct_pp26", label: "PP" },
+  { key: "pct_right26", label: "Derecha" },
+  { key: "pct_reg26", label: "Regionalistas" },
+  { key: "diff_part_pp", label: "Δ participación" },
+  { key: "diff_fa_rel", label: "Δ FA" },
+  { key: "diff_psoe_rel", label: "Δ PSOE" },
+  { key: "diff_left_rel", label: "Δ izquierda" },
+  { key: "diff_vox_rel", label: "Δ VOX" },
+  { key: "diff_pp_rel", label: "Δ PP" },
+  { key: "diff_right_rel", label: "Δ derecha" },
+  { key: "diff_reg_rel", label: "Δ regionalistas" },
+];
+
+const $ = (id) => document.getElementById(id);
+let index = [];
+let current = null;
+let currentMap = null;
+let currentName = "";
+const mapView = { k: 1, x: 0, y: 0 };
+
+function fmtInt(v) {
+  if (v === null || v === undefined || Number.isNaN(Number(v))) return "—";
+  return new Intl.NumberFormat("es-ES").format(Math.round(Number(v)));
+}
+function fmtDec(v, d = 1) {
+  if (v === null || v === undefined || Number.isNaN(Number(v))) return "—";
+  return Number(v).toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+function fmtPct(v) { return v === null || v === undefined ? "—" : fmtDec(v, 1) + " %"; }
+function secText(n) { return `${fmtInt(n)} ${Number(n) === 1 ? "sección" : "secciones"}`; }
+function secCensus(n) { return `${fmtInt(n)} ${Number(n) === 1 ? "sección censal" : "secciones censales"}`; }
+function fmtSigned(v, d = 1, suffix = "") {
+  if (v === null || v === undefined || Number.isNaN(Number(v))) return "—";
+  const s = Number(v) > 0 ? "+" : "";
+  return s + fmtDec(v, d) + suffix;
+}
+function cls(v) { return Number(v) > 0 ? "pos" : Number(v) < 0 ? "neg" : ""; }
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+}
+function norm(s) {
+  return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+}
+
+function pearson(xs, ys) {
+  const pairs = [];
+  for (let i = 0; i < xs.length; i++) {
+    const x = xs[i], y = ys[i];
+    if (x !== null && x !== undefined && y !== null && y !== undefined && Number.isFinite(+x) && Number.isFinite(+y)) {
+      pairs.push([+x, +y]);
+    }
+  }
+  const n = pairs.length;
+  if (n < 4) return { r: null, n };
+  let sx = 0, sy = 0;
+  for (const [x, y] of pairs) { sx += x; sy += y; }
+  const mx = sx / n, my = sy / n;
+  let num = 0, dx = 0, dy = 0;
+  for (const [x, y] of pairs) {
+    const a = x - mx, b = y - my;
+    num += a * b; dx += a * a; dy += b * b;
+  }
+  if (dx === 0 || dy === 0) return { r: null, n };
+  return { r: num / Math.sqrt(dx * dy), n };
+}
+function normCdf(z) {
+  const t = 1 / (1 + 0.2316419 * Math.abs(z));
+  const d = 0.3989423 * Math.exp(-z * z / 2);
+  const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+  return z > 0 ? 1 - p : p;
+}
+function starsFor(r, n) {
+  if (r === null || n < 4) return "";
+  const z = Math.abs(Math.atanh(Math.max(-0.999999, Math.min(0.999999, r)))) * Math.sqrt(n - 3);
+  const p = 2 * (1 - normCdf(z));
+  return p < 0.001 ? "***" : p < 0.01 ? "**" : p < 0.05 ? "*" : "";
+}
+function colorFor(r) {
+  if (r === null) return "#f1f1f1";
+  const a = Math.min(0.62, Math.abs(r) * 0.62);
+  return r >= 0 ? `rgba(5,86,161,${a})` : `rgba(179,38,30,${a})`;
+}
+function textFor(r) { return Math.abs(r) > 0.55 ? "#fff" : "#151515"; }
+
+async function loadIndex() {
+  const res = await fetch(`${ASSETS}/municipios_index.json?v=${DATA_VERSION}`, { cache: "no-cache" });
+  if (!res.ok) throw new Error("No se pudo cargar el listado de municipios.");
+  index = await res.json();
+}
+
+function fillProvinces() {
+  const map = new Map();
+  for (const row of index) {
+    if (!map.has(row.prov)) map.set(row.prov, row.prov_name || row.prov);
+  }
+  const provs = [...map.entries()].sort((a, b) => a[1].localeCompare(b[1], "es"));
+  const sel = $("prov-select");
+  sel.innerHTML = '<option value="">Elige una provincia</option>' + provs.map(([code, name]) => `<option value="${esc(code)}">${esc(name)}</option>`).join("");
+  sel.disabled = false;
+  $("pick-status").textContent = `${index.length.toLocaleString("es-ES")} municipios disponibles.`;
+}
+
+function fillMunicipalities(provCode) {
+  const sel = $("muni-select");
+  if (!provCode) {
+    sel.innerHTML = '<option value="">Elige una provincia</option>';
+    sel.disabled = true;
+    $("btn-pdf").disabled = true;
+    return;
+  }
+  const rows = index.filter(r => String(r.prov) === String(provCode))
+    .sort((a, b) => String(a.nombre).localeCompare(String(b.nombre), "es"));
+  sel.innerHTML = '<option value="">Elige un municipio</option>' + rows.map(r =>
+    `<option value="${esc(r.ine)}">${esc(r.nombre)} · ${secText(r.sections)}</option>`
+  ).join("");
+  sel.disabled = false;
+  $("btn-pdf").disabled = true;
+}
+
+async function loadMunicipality(ine) {
+  if (!ine) return;
+  const status = $("pick-status");
+  status.textContent = "Cargando el informe municipal…";
+  $("btn-pdf").disabled = true;
+  try {
+    const [res, resMap] = await Promise.all([
+      fetch(`${ASSETS}/municipios/${encodeURIComponent(ine)}.json?v=${DATA_VERSION}`, { cache: "no-cache" }),
+      fetch(`${ASSETS}/municipios_mapas/${encodeURIComponent(ine)}.json?v=${DATA_VERSION}`, { cache: "no-cache" }).catch(() => null),
+    ]);
+    if (!res.ok) throw new Error("No se pudo cargar el municipio.");
+    current = await res.json();
+    currentMap = resMap && resMap.ok ? await resMap.json() : null;
+    currentName = current.municipio.nombre;
+    mapView.k = 1; mapView.x = 0; mapView.y = 0;
+    renderReport(current);
+    $("map-controls").hidden = !currentMap;
+    $("btn-pdf").disabled = false;
+    status.textContent = current.municipio.sections >= 10
+      ? `Informe con resultados, mapa y análisis de ${secText(current.municipio.sections)}.`
+      : `Informe con resultados, mapa y simulación. ${secText(current.municipio.sections)}: sin análisis por sección.`;
+  } catch (err) {
+    current = null;
+    currentMap = null;
+    $("map-controls").hidden = true;
+    $("pdf-report").innerHTML = `<div class="error">${esc(err.message)} Abre esta página desde un servidor local o desde la web publicada.</div>`;
+    status.textContent = "No se pudo cargar el municipio.";
+  }
+}
+
+function partyRows(parties) {
+  return parties.map(p => {
+    const name = p.label26 || p.label;
+    const sub = p.key === "FA" && p.label23 && p.label23 !== p.label26 ? `2023: ${p.label23}` : "";
+    return `<tr>
+      <td><span class="party"><span class="dot" style="background:${esc(p.color)}"></span><span><strong>${esc(name)}</strong>${sub ? `<span class="sub">${esc(sub)}</span>` : ""}</span></span></td>
+      <td class="num">${fmtInt(p.votes26)}</td>
+      <td class="num">${fmtPct(p.pct26)}</td>
+      <td class="num">${fmtInt(p.votes23)}</td>
+      <td class="num">${fmtPct(p.pct23)}</td>
+      <td class="num ${cls(p.diff_votes)}">${fmtSigned(p.diff_votes, 0)}</td>
+      <td class="num ${cls(p.diff_rel)}">${fmtSigned(p.diff_rel, 1, " %")}</td>
+    </tr>`;
+  }).join("");
+}
+
+function renderReport(payload) {
+  const m = payload.municipio;
+  const secs = payload.sections || [];
+  const cols = payload.section_cols || [];
+  const hasSections = m.sections >= 10 && secs.length >= 10;
+  const majority = m.right_majority ? "Derecha" : m.left_majority ? "Izquierda" : m.left_broad_majority ? "Izquierda amplia" : "Sin mayoría";
+  const majorityCls = m.right_majority ? "right" : (m.left_majority || m.left_broad_majority) ? "left" : "none";
+
+  $("pdf-report").innerHTML = `
+    <div class="pdf-kicker">Informe 29N 2026 · Congreso · Municipio</div>
+    <h1>${esc(m.nombre)}</h1>
+    <p class="pdf-sub">${esc(m.prov_name)} · ${fmtInt(m.pop25)} habitantes (2025) · ${secCensus(m.sections)} · ${fmtInt(m.seats)} concejales a repartir</p>
+
+    <section class="pdf-section">
+      <h2>Resultados municipales</h2>
+      <div class="pdf-kpis">
+        <div class="pdf-kpi"><span class="big">${fmtPct(m.pct_part26)}</span><span class="lbl">Participación 2026</span></div>
+        <div class="pdf-kpi"><span class="big">${fmtSigned(m.diff_part_pp, 1, " pp")}</span><span class="lbl">Variación participación</span></div>
+        <div class="pdf-kpi"><span class="big">${fmtPct(m.pct_fa26)}</span><span class="lbl">Frente Amplio 2026</span></div>
+        <div class="pdf-kpi"><span class="big">${fmtSigned(m.diff_fa_rel, 1, " %")}</span><span class="lbl">Variación votos FA</span></div>
+      </div>
+      <table>
+        <thead><tr><th>Candidatura</th><th class="num">Votos 2026</th><th class="num">% 2026</th><th class="num">Votos 2023</th><th class="num">% 2023</th><th class="num">Δ votos</th><th class="num">Δ votos %</th></tr></thead>
+        <tbody>${partyRows(m.parties)}</tbody>
+      </table>
+      <p class="pdf-note">La variación de votos se calcula sobre los votos de 2023. En Navarra, UPN-PP 2026 se compara con UPN + PP de 2023. La candidatura del Frente Amplio se muestra con su nombre local. Datos provisionales; no incluyen CERA.</p>
+    </section>
+
+    <section class="pdf-section">
+      <h2>Simulación municipal</h2>
+      <table>
+        <thead><tr><th>Indicador</th><th class="num">Concejales</th><th>Lectura</th></tr></thead>
+        <tbody>
+          <tr><td>Frente Amplio</td><td class="num">${fmtInt(m.fa_seats)}</td><td>${m.fa_seats > 0 ? "Con representación" : "Sin representación"}</td></tr>
+          <tr><td>Izquierda (PSOE + FA)</td><td class="num">${fmtInt(m.left_seats)}</td><td>${m.left_majority ? "Mayoría absoluta" : "Sin mayoría absoluta"}</td></tr>
+          <tr><td>Izquierda amplia</td><td class="num">${fmtInt(m.left_broad_seats)}</td><td>${m.left_broad_majority ? "Mayoría absoluta" : "Sin mayoría absoluta"}</td></tr>
+          <tr><td>Derecha (PP + UPN-PP + VOX)</td><td class="num">${fmtInt(m.right_seats)}</td><td>${m.right_majority ? "Mayoría absoluta" : "Sin mayoría absoluta"}</td></tr>
+          <tr><td>Mayoría resultante</td><td class="num">${fmtInt(m.seats)}</td><td><span class="badge ${majorityCls}">${majority}</span></td></tr>
+        </tbody>
+      </table>
+      <p class="pdf-note">Simulación con D'Hondt y la barrera del 5 % sobre los votos válidos, con el número de concejales del artículo 179 de la LOREG. No es una predicción: el escenario de 2027 puede cambiar.</p>
+    </section>
+
+    ${renderMapSection(currentMap)}
+
+    ${hasSections ? renderSections(m, secs, cols) : ""}
+
+    <div class="pdf-foot">Elaboración: Leire Olmeda · Informe 29N 2026 · Datos provisionales de Congreso y comparación con 2023 · Fuente: Ministerio del Interior, INE y SERPAVI.</div>
+  `;
+  if (currentMap) {
+    drawMunicipalMaps();
+    attachMapInteractions();
+    requestAnimationFrame(() => {
+      drawMunicipalMaps();
+      attachMapInteractions();
+    });
+  }
+}
+
+const FA_COLORS = ["#f2f7df", "#dcefab", "#b8d856", "#8dbf2f", "#5c941d", "#2f6b12"];
+const FA_LABELS = ["0–5", "5–10", "10–15", "15–20", "20–25", "≥25"];
+const FA_BREAKS = [0, 5, 10, 15, 20, 25, Infinity];
+const DFA_COLORS = ["#8c1d18", "#d6604d", "#f2b8a8", "#d9f0c0", "#7fbf3f", "#2f7d1f"];
+const DFA_LABELS = ["&lt;−50", "−50 a −25", "−25 a 0", "0 a 25", "25 a 50", "&gt;50"];
+const DFA_BREAKS = [-Infinity, -50, -25, 0, 25, 50, Infinity];
+
+function bucketColor(v, breaks, colors) {
+  if (v === null || v === undefined || Number.isNaN(Number(v))) return "#d9d9d9";
+  for (let i = 0; i < colors.length; i++) {
+    if (v >= breaks[i] && v < breaks[i + 1]) return colors[i];
+  }
+  return colors[colors.length - 1];
+}
+function faColor(v) { return bucketColor(v, FA_BREAKS, FA_COLORS); }
+function dfaColor(v) { return bucketColor(v, DFA_BREAKS, DFA_COLORS); }
+
+function legendHtml(colors, labels) {
+  return `<div class="map-legend">${colors.map((c, i) => `<span><i style="background:${c}"></i>${labels[i]}</span>`).join("")}</div>`;
+}
+
+function renderMapSection(mapData) {
+  if (!mapData || !mapData.sections || !mapData.sections.length) {
+    return `<section class="pdf-section pdf-map-section"><h2>Mapa municipal por secciones</h2><div class="pdf-empty">No hay geometrías de secciones disponibles para este municipio.</div></section>`;
+  }
+  return `
+    <section class="pdf-section pdf-map-section">
+      <h2>Mapa municipal por secciones</h2>
+      <div class="pdf-map-grid">
+        <div class="pdf-map-card">
+          <h3>% de voto al Frente Amplio 2026</h3>
+          <canvas id="map-fa" width="700" height="520"></canvas>
+          ${legendHtml(FA_COLORS, FA_LABELS)}
+        </div>
+        <div class="pdf-map-card">
+          <h3>Variación de votos del Frente Amplio</h3>
+          <canvas id="map-dfa" width="700" height="520"></canvas>
+          ${legendHtml(DFA_COLORS, DFA_LABELS)}
+        </div>
+      </div>
+      <p class="pdf-note">Cada polígono es una sección censal. El porcentaje se calcula sobre votos válidos. El gris indica sección sin dato o sin geometría disponible. La variación es (votos 2026 − votos 2023) / votos 2023. En el mapa de variación, los valores extremos se agrupan en &lt;−50 % y &gt;50 %.</p>
+    </section>`;
+}
+
+function drawMunicipalMaps() {
+  if (!currentMap || !currentMap.sections) return;
+  drawOneMap($("map-fa"), currentMap.sections, "fa");
+  drawOneMap($("map-dfa"), currentMap.sections, "dfa");
+}
+
+function drawOneMap(canvas, sections, field) {
+  if (!canvas) return;
+  const W = 700, H = 520, pad = 10;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  canvas.width = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = "#fbfaf6";
+  ctx.fillRect(0, 0, W, H);
+  const bounds = currentMap.bounds;
+  if (!bounds) return;
+  const [minx, miny, maxx, maxy] = bounds;
+  const bw = Math.max(1, maxx - minx);
+  const bh = Math.max(1, maxy - miny);
+  const scale = Math.min((W - 2 * pad) / bw, (H - 2 * pad) / bh);
+  const baseX = (W - bw * scale) / 2 - minx * scale;
+  const baseY = (H - bh * scale) / 2 + maxy * scale;
+  const cx = W / 2, cy = H / 2, k = mapView.k;
+  const sx = (x) => cx + ((x * scale + baseX) - cx) * k + mapView.x;
+  const sy = (y) => cy + ((baseY - y * scale) - cy) * k + mapView.y;
+  // Fondo del término municipal: cubre los huecos de la simplificación.
+  if (currentMap.boundary && currentMap.boundary.length) {
+    ctx.fillStyle = "#e7e4dc";
+    for (const ring of currentMap.boundary) {
+      ctx.beginPath();
+      for (let i = 0; i < ring.length; i++) {
+        const x = sx(ring[i][0]), y = sy(ring[i][1]);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+  ctx.strokeStyle = "rgba(255,255,255,.78)";
+  ctx.lineWidth = k > 3 ? 0.65 : 0.35;
+  for (const sec of sections) {
+    ctx.fillStyle = field === "fa" ? faColor(sec.fa) : dfaColor(sec.dfa);
+    for (const ring of sec.r) {
+      if (!ring.length) continue;
+      ctx.beginPath();
+      for (let i = 0; i < ring.length; i++) {
+        const x = sx(ring[i][0]), y = sy(ring[i][1]);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+  }
+  if (currentMap.boundary && currentMap.boundary.length) {
+    ctx.strokeStyle = "#6f6f6f";
+    ctx.lineWidth = 1.1;
+    for (const ring of currentMap.boundary) {
+      ctx.beginPath();
+      for (let i = 0; i < ring.length; i++) {
+        const x = sx(ring[i][0]), y = sy(ring[i][1]);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.stroke();
+    }
+  }
+}
+
+let mapDrag = null;
+function attachMapInteractions() {
+  for (const id of ["map-fa", "map-dfa"]) {
+    const c = $(id);
+    if (!c) continue;
+    c.onwheel = (e) => {
+      e.preventDefault();
+      zoomMap(e.deltaY < 0 ? 1.2 : 1 / 1.2);
+    };
+    c.onpointerdown = (e) => {
+      mapDrag = { x: e.clientX, y: e.clientY, ox: mapView.x, oy: mapView.y };
+      c.setPointerCapture(e.pointerId);
+      c.style.cursor = "grabbing";
+    };
+    c.onpointermove = (e) => {
+      if (!mapDrag) return;
+      mapView.x = mapDrag.ox + (e.clientX - mapDrag.x);
+      mapView.y = mapDrag.oy + (e.clientY - mapDrag.y);
+      drawMunicipalMaps();
+    };
+    c.onpointerup = () => { mapDrag = null; c.style.cursor = "grab"; };
+    c.onpointercancel = () => { mapDrag = null; c.style.cursor = "grab"; };
+  }
+}
+
+function zoomMap(factor) {
+  mapView.k = Math.max(1, Math.min(12, mapView.k * factor));
+  if (mapView.k === 1) { mapView.x = 0; mapView.y = 0; }
+  drawMunicipalMaps();
+}
+
+function renderSections(m, secs, cols) {
+  const idx = Object.fromEntries(cols.map((c, i) => [c, i]));
+  const rows = DEPS.map(dep => {
+    const cells = INDS.map(ind => {
+      const xs = secs.map(r => r[idx[ind.key]]);
+      const ys = secs.map(r => r[idx[dep.key]]);
+      const { r, n } = pearson(xs, ys);
+      if (r === null || n < 10) return `<td class="cell blank" title="n &lt; 10">—</td>`;
+      const stars = starsFor(r, n);
+      if (!stars) return `<td class="cell blank" title="r = ${fmtDec(r, 3)}; n = ${n}; no significativo">—</td>`;
+      return `<td class="cell" title="r = ${fmtDec(r, 3)}; n = ${n}" style="background:${colorFor(r)};color:${textFor(r)}">${fmtDec(r, 2)}${stars}</td>`;
+    }).join("");
+    return `<tr><td>${esc(dep.label)}</td>${cells}</tr>`;
+  }).join("");
+  return `
+    <section class="pdf-section pdf-heat-section">
+      <h2>Análisis por sección censal</h2>
+      <p class="pdf-note" style="font-size:8.5px">Correlaciones de Pearson entre 16 variables electorales y 14 indicadores socioeconómicos de las ${fmtInt(m.sections)} secciones del municipio. Se muestran solo celdas con al menos 10 secciones con ambos datos y significación estadística. * p &lt; 0,05; ** p &lt; 0,01; *** p &lt; 0,001 (aproximación de Fisher). Son relaciones ecológicas, no individuales.</p>
+      <table class="corr-table">
+        <thead><tr><th>Variable electoral</th>${INDS.map(i => `<th class="num">${esc(i.label)}</th>`).join("")}</tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <p class="pdf-note">Celdas vacías: menos de 10 secciones con ambos datos, varianza insuficiente o relación no significativa. Los cruces con variaciones usan la variación de votos de 2023; en municipios con pocas secciones deben interpretarse con mucha cautela.</p>
+    </section>`;
+}
+
+function trackPdf(ine, nombre) {
+  if (!GOATCOUNTER_CODE) return;
+  if (window.goatcounter && window.goatcounter.count) {
+    window.goatcounter.count({ path: `pdf/${ine}`, title: `PDF ${nombre}`, event: true });
+  }
+}
+
+async function exportPdf() {
+  if (!current) return;
+  const btn = $("btn-pdf");
+  const report = $("pdf-report");
+  const prevWidth = report.style.width;
+  const prevMaxWidth = report.style.maxWidth;
+  btn.disabled = true;
+  btn.textContent = "Generando PDF…";
+  try {
+    const m = current.municipio;
+    const filename = `informe_29n_2026_${m.ine}_${norm(m.nombre)}.pdf`;
+    report.style.width = "267mm";
+    report.style.maxWidth = "none";
+    mapView.k = 1; mapView.x = 0; mapView.y = 0;
+    if (currentMap) drawMunicipalMaps();
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    await html2pdf().set({
+      margin: [6, 6, 6, 6],
+      filename,
+      image: { type: "jpeg", quality: 0.98 },
+      html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff", scrollY: 0 },
+      jsPDF: { unit: "mm", format: "a4", orientation: "landscape" },
+      pagebreak: { mode: ["css", "legacy"] },
+    }).from($("pdf-report")).save();
+    trackPdf(m.ine, m.nombre);
+  } catch (err) {
+    console.error(err);
+    alert("No se pudo generar el PDF. Prueba a recargar la página.");
+  } finally {
+    report.style.width = prevWidth;
+    report.style.maxWidth = prevMaxWidth;
+    btn.disabled = false;
+    btn.textContent = "Descargar PDF";
+  }
+}
+
+async function init() {
+  if (location.protocol === "file:") {
+    $("prov-select").innerHTML = '<option value="">Abre esta página con el servidor local</option>';
+    $("prov-select").disabled = true;
+    $("muni-select").innerHTML = '<option value="">Servidor local necesario</option>';
+    $("muni-select").disabled = true;
+    $("pick-status").textContent = "Para cargar las fichas municipales hay que abrir el informe con el servidor local: ejecuta servir_publico.bat y entra en http://localhost:8000/.";
+    $("pdf-report").innerHTML = '<div class="error">Esta página funciona al abrirla desde un servidor HTTP. En Windows, ejecuta <strong>servir_publico.bat</strong> y entra en <strong>http://localhost:8000/</strong>. Abrir el archivo con doble clic (file://) bloquea la carga de los municipios y de los mapas.</div>';
+    $("btn-pdf").disabled = true;
+    $("map-controls").hidden = true;
+    return;
+  }
+  try {
+    if (typeof window.html2pdf !== "function") {
+      await new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = `${ASSETS}/html2pdf.bundle.min.js`;
+        s.onload = resolve;
+        s.onerror = () => reject(new Error("No se pudo cargar html2pdf."));
+        document.head.appendChild(s);
+      });
+    }
+    await loadIndex();
+    fillProvinces();
+    $("prov-select").addEventListener("change", (e) => fillMunicipalities(e.target.value));
+    $("muni-select").addEventListener("change", (e) => loadMunicipality(e.target.value));
+    $("btn-pdf").addEventListener("click", exportPdf);
+    $("map-zoom-in").addEventListener("click", () => zoomMap(1.25));
+    $("map-zoom-out").addEventListener("click", () => zoomMap(1 / 1.25));
+    $("map-reset").addEventListener("click", () => { mapView.k = 1; mapView.x = 0; mapView.y = 0; drawMunicipalMaps(); });
+  } catch (err) {
+    $("pick-status").textContent = "No se pudo cargar el listado. Abre la página desde un servidor local o desde la web publicada.";
+    $("pdf-report").innerHTML = `<div class="error">${esc(err.message)}</div>`;
+  }
+}
+init();
+</script>
+<script src="assets/config.js"></script>
+<script src="assets/nav.js" defer></script>
+</body>
+</html>

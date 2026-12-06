@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conclusiones generales · 29N 2026</title>
+<style>
+:root {
+  --paper:#f3f0e8; --ink:#151515; --muted:#5f5f5f; --line:#d9d4c9; --soft:#f7f5ef;
+  --left:#b3261e; --reg:#2a9d8f; --right:#0556a1; --pos:#1f6f43; --neg:#a4262c;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.58; -webkit-text-size-adjust:100%; }
+.wrap { max-width:1120px; margin:0 auto; padding:28px 22px 72px; }
+.paper { background:#fff; padding:clamp(22px,4vw,52px); border-top:6px solid var(--ink); }
+.kicker { margin:0 0 10px; color:var(--muted); font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+h1,h2,h3 { font-family:"Poppins","Open Sans",system-ui,sans-serif; line-height:1.08; letter-spacing:-.03em; margin:0; }
+h1 { font-size:clamp(34px,5.8vw,62px); max-width:19ch; }
+.deck { max-width:80ch; margin:18px 0 0; color:#3b3b3b; font-size:clamp(16px,2vw,20px); }
+.meta { margin:20px 0 0; padding-top:12px; border-top:1px solid var(--line); color:var(--muted); font-size:12px; }
+h2 { margin:52px 0 14px; padding-top:14px; border-top:3px solid var(--ink); font-size:clamp(24px,3.4vw,34px); }
+h2 .num { color:var(--muted); font-weight:500; margin-right:.35em; }
+h3 { margin:26px 0 10px; font-size:21px; letter-spacing:-.015em; }
+p { margin:0 0 14px; }
+.lede { font-size:18px; max-width:80ch; }
+.small { color:var(--muted); font-size:12px; line-height:1.5; }
+.kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:24px 0 6px; }
+.kpi { padding:14px 14px 15px; border-top:4px solid var(--ink); background:var(--soft); }
+.kpi .big { display:block; font-family:"Poppins","Open Sans",sans-serif; font-size:clamp(25px,4vw,38px); font-weight:700; line-height:1; letter-spacing:-.04em; }
+.kpi .lbl { display:block; margin-top:7px; color:var(--muted); font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.kpi .delta { display:block; margin-top:5px; font-size:12px; font-weight:700; }
+.kpi .delta.pos { color:var(--pos); } .kpi .delta.neg { color:var(--neg); }
+.conclusions { list-style:none; padding:0; margin:24px 0 0; display:grid; gap:14px; counter-reset:item; }
+.conclusions li { position:relative; padding:18px 20px 18px 58px; border:1px solid var(--line); background:#fff; }
+.conclusions li::before { counter-increment:item; content:counter(item); position:absolute; left:16px; top:17px; width:26px; height:26px; display:grid; place-items:center; background:var(--ink); color:#fff; font-family:"Poppins","Open Sans",sans-serif; font-size:12px; font-weight:800; }
+.conclusions strong { font-family:"Poppins","Open Sans",sans-serif; font-size:17px; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start; margin-top:18px; }
+.table-wrap { overflow-x:auto; margin:12px 0 0; border:1px solid var(--line); }
+table { width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums; }
+th,td { padding:8px 9px; border-bottom:1px solid #ece8df; text-align:left; vertical-align:middle; }
+th { background:#f0ede5; color:#3f3f3f; font-size:9.5px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; white-space:nowrap; }
+td.num,th.num { text-align:right; white-space:nowrap; }
+tbody tr:hover { background:#fbfaf6; }
+tr.total { background:#f0ede5; border-top:2px solid var(--ink); font-weight:800; }
+.pos { color:var(--pos); } .neg { color:var(--neg); }
+.note { padding:14px 16px; border-left:4px solid var(--ink); background:var(--soft); color:#3b3b3b; font-size:12.5px; }
+.senate { border:1px solid var(--line); background:#fff; padding:16px; }
+.senate .big { font-family:"Poppins","Open Sans",sans-serif; font-size:24px; font-weight:800; line-height:1; }
+.senate p { margin-top:8px; margin-bottom:0; }
+.links { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:16px; }
+.links a { display:block; padding:12px 13px; border:1px solid var(--line); background:var(--soft); color:var(--ink); text-decoration:none; font-size:12.5px; font-weight:700; }
+.links a span { display:block; color:var(--muted); font-size:10px; font-weight:500; margin-top:3px; }
+.links a:hover { border-color:var(--ink); background:#fff; }
+.footer { margin-top:28px; padding-top:12px; border-top:1px solid var(--line); color:var(--muted); font-size:11px; }
+@media (max-width:820px) {
+  .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .grid2, .links { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="paper">
+  <p class="kicker">1 · Conclusiones generales · 29N 2026</p>
+  <h1>La derecha gana, el Senado se inclina y el Frente Amplio pierde su suelo</h1>
+  <p class="deck">El 29N deja una mayoría de derecha en el Congreso, una mayoría de derecha aún más amplia en escaños electos del Senado y un desplome del espacio de la izquierda transformadora. La participación récord no corrigió el resultado: lo amplificó en los territorios donde la derecha ya era fuerte.</p>
+  <p class="meta">Elaboración: Leire Olmeda · Datos provisionales del 29N 2026 · 99,99 % escrutado (61.031 de 61.033 mesas) · Sin CERA · Comparación con 2023</p>
+
+  <div class="kpis">
+    <div class="kpi"><span class="big">186</span><span class="lbl">escaños de la derecha</span><span class="delta pos">+15 · mayoría absoluta</span></div>
+    <div class="kpi"><span class="big">79,5 %</span><span class="lbl">participación</span><span class="delta pos">+9,1 pp</span></div>
+    <div class="kpi"><span class="big">13</span><span class="lbl">escaños de Frente Amplio</span><span class="delta neg">−18 · −37,3 % votos</span></div>
+    <div class="kpi"><span class="big">126</span><span class="lbl">senadores del PP</span><span class="delta">3/5 de los electos; 161 en la Cámara</span></div>
+  </div>
+
+  <h2><span class="num">1.1</span>Las seis conclusiones</h2>
+  <p class="lede">La lectura no es solo “gana la derecha”. Cambia la composición interna de los bloques, cambia el mapa territorial y cambia el peso institucional de cada cámara. Estas son las claves que ordenan el informe.</p>
+
+  <ol class="conclusions">
+    <li>
+      <strong>La derecha gana, pero su mayoría tiene dos motores: VOX y el sistema electoral.</strong>
+      <p>PP, UPN-PP y VOX suman <b>186 escaños</b> con el <b>49,1 %</b> de los votos: diez por encima de la mayoría absoluta. El PP obtiene 9,20 millones de votos y el 32,5 %, prácticamente el mismo peso que en 2023 (32,8 %), y en la serie homogénea pierde cuatro escaños. El gran salto es de VOX: +1,50 millones de votos, del 12,4 % al 16,1 % y de 33 a 52 escaños. La mayoría no depende de los regionalistas, pero sí de que VOX y PP sigan sumando.</p>
+    </li>
+    <li>
+      <strong>El Frente Amplio sufre una derrota estructural, no un mal día.</strong>
+      <p>Pasa de 3,04 millones de votos y 31 escaños (Sumar, 2023) a <b>1,91 millones, el 6,7 % y 13 escaños</b>: <b>−1,14 millones de votos (−37,3 %) y −18 escaños</b>. No gana ninguna provincia. Solo sube en Zaragoza (+10,2 %) y Valencia/València (+4,6 %). En el resto cae, y lo hace con especial dureza en Galicia, Andalucía, Castilla y León y Murcia.</p>
+    </li>
+    <li>
+      <strong>No es solo abstención: el voto cambió de campo.</strong>
+      <p>La participación sube 9,1 puntos, hasta el 79,5 %, pero la derecha gana 2,61 millones de votos y la izquierda pierde 0,79 millones. La izquierda pasa del 44,0 % al 35,6 % del voto y de 152 a 129 escaños. El voto nuevo no fue neutro: en los territorios donde la derecha crecía, la participación alta también la benefició.</p>
+    </li>
+    <li>
+      <strong>El mapa es de derecha, pero la izquierda resiste en las grandes áreas metropolitanas.</strong>
+      <p>El PP gana en <b>40 de las 52 provincias</b>; el PSOE en 11 y EH Bildu en Gipuzkoa. La derecha supera el 60 % del voto en Murcia, Almería, Ávila, Salamanca, Ciudad Real, Zamora, Albacete y Segovia. La izquierda concentra su fuerza en Madrid, Barcelona, Valencia, Sevilla y Asturias. En la simulación municipal, la derecha tendría mayoría en <b>5.413 municipios</b> y la izquierda en <b>1.191</b>; la izquierda ampliada, con ERC, EH Bildu, BNG y Adelante Andalucía, llegaría a 2.510.</p>
+    </li>
+    <li>
+      <strong>El Frente Amplio tiene un perfil urbano, salarial y educativo; no es simplemente “renta baja”.</strong>
+      <p>En las secciones censales, su mejor correlación es el peso del salario (r = 0,32); también sube con la renta mediana (0,16), con los estudios superiores (0,25) y con la vivienda en alquiler (0,37 en escala logarítmica), y baja con pensiones (−0,23), mayores de 65 (−0,22) y población española (−0,30). El PSOE y VOX compiten en las secciones de menor renta, pero con perfiles opuestos: el PSOE sube con edad y pensiones; VOX, con paro, pobreza y menores de 18. Son relaciones ecológicas, no individuales.</p>
+    </li>
+    <li>
+      <strong>El Senado añade un segundo cerrojo institucional.</strong>
+      <p>El PP obtiene <b>126 de los 209 senadores electos</b>: justo el 3/5 de los electos. Con UPN-PP suma 128. Pero la Cámara completa tiene 267 miembros (209 electos + 58 designados): la mayoría absoluta son <b>134</b> y el 3/5 son <b>161</b>. Con 128 escaños, al PP+UPN-PP le faltan 6 para la mayoría absoluta y 33 para el 3/5; el resultado final depende de los senadores que designen los parlamentos autonómicos. SDP (Senado de Progreso, PSOE + Frente Amplio) logra 54 escaños y PSOE/PSC otros 14.</p>
+    </li>
+  </ol>
+
+  <h2><span class="num">1.2</span>El perfil de FA y su variación</h2>
+  <p class="lede">Frente Amplio no es solo un partido de renta baja. Su voto se concentra en secciones urbanas, con más peso del salario, más estudios superiores y más vivienda en alquiler que la media. Esa es su fuerza y también su límite: donde la izquierda compite por el voto popular, el PSOE y VOX tienen perfiles distintos y más transversales.</p>
+
+  <div class="grid2">
+    <div>
+      <h3>El perfil</h3>
+      <ul>
+        <li>Su mejor correlación es el <strong>peso del salario</strong> (r = 0,32), por delante de la renta mediana (0,16).</li>
+        <li>Sube con los <strong>estudios superiores</strong> (0,25) y con la <strong>vivienda en alquiler</strong> (0,37 en escala logarítmica).</li>
+        <li>Baja con <strong>pensiones</strong> (−0,23), <strong>mayores de 65</strong> (−0,22) y <strong>población española</strong> (−0,30).</li>
+        <li>El PSOE tiene el gradiente de renta más fuerte (−0,58 con renta mediana); VOX sube con pobreza (+0,33) y paro (+0,31). Son electorados populares distintos, no un mismo bloque.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>La variación</h3>
+      <ul>
+        <li>FA pierde <strong>1,14 millones de votos</strong> y un <strong>37,3 %</strong> respecto a Sumar. Cae en 47 de las 49 provincias donde se presenta.</li>
+        <li>Solo sube en <strong>Zaragoza (+10,2 %)</strong> y <strong>Valencia/València (+4,6 %)</strong>. Las caídas más fuertes están en Ourense (−87,1 %), Lugo y A Coruña (−84,9 %) y Cádiz (−82,0 %).</li>
+        <li>La caída no es uniforme: el nivel de partida y la alianza territorial explican más que el simple “voto perdido”.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Tipo de candidatura de FA</th><th class="num">Provincias</th><th class="num">FA 2026 medio</th><th class="num">Δ FA medio</th></tr></thead>
+      <tbody>
+        <tr><td>Con alianza territorial<br><span class="small">Compromís, Comuns, CHA, AraMés, UPC y Más Madrid</span></td><td class="num">13</td><td class="num">8,8 %</td><td class="num neg">−24,2 %</td></tr>
+        <tr><td>Sin alianza territorial</td><td class="num">36</td><td class="num">2,5 %</td><td class="num neg">−68,1 %</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">Media simple de provincias donde FA concurre y tiene datos. La alianza no garantiza subir —en Cataluña FA cae por la competencia de ERC y Junts—, pero eleva mucho el suelo: 8,8 % frente a 2,5 %.</p>
+
+  <p><strong>Regionalistas fuera de FA.</strong> La presencia de ERC, Junts, EH Bildu, AA, BNG, PNV y CCa no actúa como un trasvase mecánico: la correlación con el nivel de FA es débil (r = −0,16) y con su variación, algo mayor pero no concluyente (r = −0,25). Lo que sí se observa es un patrón territorial: en Cataluña, País Vasco, Galicia y Navarra, donde esos partidos son fuertes, FA tiene un suelo más bajo y cae más. La diferencia decisiva es la alianza <em>dentro</em> de FA: cuando Compromís, Comuns, CHA, AraMés, UPC o Más Madrid forman parte de la candidatura, FA promedia 8,8 % y cae 24,2 %; sin esa alianza, promedia 2,5 % y cae 68,1 %.</p>
+
+  <h2><span class="num">1.3</span>El efecto Senado de Progreso</h2>
+  <p class="lede">La coalición con el PSOE no solo suma votos: en el Senado, convierte a FA en fuerza con representación directa y le da escaños que, con listas separadas, difícilmente habría alcanzado. Es una palanca de contención de la derecha.</p>
+  <div class="senate">
+    <div class="big">SDP 54 = 46 PSOE + 8 FA</div>
+    <p>La estimación a partir del orden de listas pactado (PSOE 1.º y 3.º; FA 2.º) es que FA ocupa el segundo puesto de Senado de Progreso. En las ocho circunscripciones donde SDP gana dos o tres escaños, ese segundo puesto sale elegido: <strong>Araba/Álava, Asturias, Bizkaia, Huesca, Melilla, Navarra, Sevilla y Zaragoza</strong>. Son <strong>8 senadores de FA</strong> que no habría obtenido con el 6,7 % de voto en listas separadas.</p>
+    <p>Sin la coalición, esos ocho escaños no habrían ido a FA: algunos habrían ido al PSOE o a ERC/EH Bildu y, en las circunscripciones donde el PP era competitivo, a la derecha. Lo relevante es que la coalición los mantiene en el campo de la izquierda y reduce el margen de la derecha. Si los ocho hubieran ido a PP+UPN-PP, habría pasado de 128 a 136 electos y superado la mayoría absoluta de la Cámara (134). La coalición, por tanto, no solo reparte escaños entre PSOE y FA: también <strong>cierra a la derecha una parte del Senado que, sin ella, habría estado en disputa</strong>.</p>
+  </div>
+
+  <h2><span class="num">1.4</span>Aprendizajes para las municipales</h2>
+  <ol class="conclusions">
+    <li><strong>La alianza territorial es la principal palanca de FA.</strong> En las 13 provincias donde FA concurre con Compromís, Comuns, CHA, AraMés, UPC o Más Madrid promedia 8,8 %; sin esa alianza, 2,5 %. Para 2027, mantener y ampliar esas confluencias vale más que un mensaje uniforme en toda España.</li>
+    <li><strong>Hay que concentrar el esfuerzo en ciudades y áreas metropolitanas.</strong> La simulación municipal da a FA 1.703 concejales en 1.122 municipios, pero muy concentrados en Valencia, Madrid, Barcelona, Alicante, Baleares, Zaragoza, Castellón y Asturias. Es ahí donde la organización y el voto urbano pueden convertir presencia en poder municipal.</li>
+    <li><strong>No basta con movilizar: hay que disputar el voto popular.</strong> El perfil de FA es salarial y educativo, pero el PSOE y VOX compiten en las secciones de menor renta. Sin un mensaje para esos barrios, la alta participación puede seguir beneficiando a la derecha y a un PSOE que conserva mejor ese electorado.</li>
+    <li><strong>El precedente del Senado enseña que sumar funciona, pero no se puede copiar sin más.</strong> La coalición PSOE+FA convirtió votos dispersos en 8 senadores de FA; en las municipales, la suma debe ser local, con marcas y liderazgos propios, no una operación uniforme que diluya la identidad de FA.</li>
+  </ol>
+
+  <h2><span class="num">1.5</span>El balance en dos cámaras</h2>
+  <div class="grid2">
+    <div>
+      <h3>Congreso</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Bloque</th><th class="num">2023</th><th class="num">2026</th><th class="num">Δ</th></tr></thead>
+          <tbody>
+            <tr><td>Derecha (PP + UPN-PP + VOX)</td><td class="num">171</td><td class="num">186</td><td class="num pos">+15</td></tr>
+            <tr><td>Izquierda (PSOE + FA)</td><td class="num">152</td><td class="num">129</td><td class="num neg">−23</td></tr>
+            <tr><td>Regionalistas</td><td class="num">27</td><td class="num">35</td><td class="num pos">+8</td></tr>
+            <tr class="total"><td>Total</td><td class="num">350</td><td class="num">350</td><td class="num">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">PP 132, PSOE 116, VOX 52, FA 13. Mayoría absoluta: 176.</p>
+    </div>
+    <div>
+      <h3>Senado</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Candidatura</th><th class="num">2023</th><th class="num">2026</th><th class="num">Δ</th></tr></thead>
+          <tbody>
+            <tr><td>PP</td><td class="num">120</td><td class="num">126</td><td class="num pos">+6</td></tr>
+            <tr><td>SDP + PSOE/PSC</td><td class="num">72</td><td class="num">68</td><td class="num neg">−4</td></tr>
+            <tr><td>ERC-EH Bildu</td><td class="num">7</td><td class="num">9</td><td class="num pos">+2</td></tr>
+            <tr><td>UPN-PP</td><td class="num">1</td><td class="num">2</td><td class="num pos">+1</td></tr>
+            <tr><td>PNV + Junts + otros</td><td class="num">8</td><td class="num">4</td><td class="num neg">−4</td></tr>
+            <tr class="total"><td>Total electos</td><td class="num">208</td><td class="num">209</td><td class="num">+1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">209 electos en 2026 por el nuevo escaño de Formentera. SDP: 54; PSOE/PSC: 14; ERC-EH: 9; UPN-PP: 2; otros: 4.</p>
+    </div>
+  </div>
+
+  <div class="note" style="margin-top:18px">
+    <strong>La mayoría del Senado no se decide solo el 29N.</strong> El PP alcanza el 3/5 de los 209 electos, pero no el 3/5 de los 267 miembros de la Cámara. La diferencia entre 128 escaños electos de PP+UPN-PP y los 161 necesarios para el 3/5 es de 33: los 58 senadores de designación autonómica son decisivos para las leyes que exigen mayoría cualificada.
+  </div>
+
+  <h2><span class="num">1.6</span>Dónde se gana y dónde se pierde</h2>
+  <div class="grid2">
+    <div>
+      <h3>El territorio</h3>
+      <p>El PP gana en 40 provincias; el PSOE en 11; EH Bildu en Gipuzkoa. Frente Amplio no gana ninguna. La derecha supera el 60 % en ocho provincias del sur y del interior, mientras la izquierda se concentra en las áreas metropolitanas y en el arco mediterráneo.</p>
+      <p>La brecha no es solo de votos: el sistema electoral y la concentración territorial convierten el 49,1 % del voto de derecha en el 53,1 % de los escaños. La izquierda, con el 35,6 % del voto, se queda en 129 escaños.</p>
+    </div>
+    <div>
+      <h3>Los municipios y las secciones</h3>
+      <p>En la simulación municipal, la derecha tendría mayoría absoluta en 5.413 de los 8.131 municipios (66,6 %); la izquierda, en 1.191 (14,6 %). Frente Amplio obtendría al menos un concejal en 1.122 municipios y 1.703 concejales, con una presencia muy concentrada en Valencia, Madrid, Barcelona, Alicante, Baleares, Zaragoza y Castellón.</p>
+      <p>En las secciones censales, la participación sube con la renta (r = 0,51) y baja con la pobreza (−0,60). El voto de Frente Amplio tiene un perfil más salarial y urbano que de renta baja; el PSOE y VOX compiten en las secciones populares con edades y territorios distintos.</p>
+    </div>
+  </div>
+
+  <h2><span class="num">1.7</span>Qué queda por delante</h2>
+  <ul>
+    <li><strong>Recomponer el voto urbano y metropolitano.</strong> El FA conserva una base en las grandes ciudades y en el arco mediterráneo, pero pierde suelo en el sur y en Galicia. La reconstrucción no puede ser solo una campaña de movilización: exige recuperar votantes que se han ido a la derecha o a la abstención.</li>
+    <li><strong>Mirar 2027 sin extrapolar el 29N.</strong> La simulación municipal es un escenario con los votos de las generales, sin candidaturas locales ni alianzas. Sirve para ordenar el mapa, no para predecir las municipales.</li>
+    <li><strong>Vigilar el Senado y el voto exterior.</strong> Los 58 senadores designados y el escrutinio definitivo pueden mover el umbral de la mayoría absoluta y del 3/5. Los datos de este informe son provisionales y no incluyen CERA.</li>
+  </ul>
+
+  <h2><span class="num">1.8</span>El informe, apartado a apartado</h2>
+  <div class="links">
+    <a href="02-congreso-totales.html">2 · Congreso: totales<span>Votos, escaños, bloques y comparación con 2023.</span></a>
+    <a href="03-congreso-provincias.html">3 · Congreso: provincias y mapas<span>52 provincias, seis mapas y detalle provincial.</span></a>
+    <a href="04-congreso-municipios.html">4 · Congreso: municipios<span>Mapa municipal y simulación de concejales.</span></a>
+    <a href="04b-fa-detalle.html">4.3 · FA al detalle<span>Rankings municipales, variación y concejales.</span></a>
+    <a href="05-congreso-secciones.html">5 · Congreso: secciones<span>Renta, participación, vivienda y correlaciones.</span></a>
+    <a href="06-informes-municipales.html">6 · Informes municipales<span>Fichas en PDF para los 8.132 municipios.</span></a>
+    <a href="07-senado-totales.html">7 · Senado: totales<span>209 electos, 3/5 y comparación con 2023.</span></a>
+    <a href="08-senado-provincias.html">8 · Senado: provincias y mapas<span>60 circunscripciones y seis mapas.</span></a>
+  </div>
+
+  <p class="small" style="margin-top:22px">Nota metodológica: los porcentajes de voto se calculan sobre votos válidos; las diferencias de voto son relativas a 2023 y no puntos porcentuales. La comparación de Frente Amplio con 2023 usa Sumar. El Senado es una cámara de listas abiertas: los votos de candidatos no se suman como votos de partido. Las correlaciones del apartado 5 son ecológicas, no individuales. Datos provisionales sin CERA.</p>
+
+  <div class="footer">Elaboración: Leire Olmeda · Informe 29N 2026 · Fuente: Ministerio del Interior, INE y SERPAVI · Datos provisionales</div>
+</div></div>
+<script src="assets/config.js"></script>
+<script src="assets/nav.js" defer></script>
+</body>
+</html>
