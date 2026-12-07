@@ -63,6 +63,13 @@ input[type=search], select { padding:8px 10px; border:1px solid var(--line); bac
 input[type=search] { width:min(320px,100%); }
 select { min-width:240px; max-width:100%; }
 .table-wrap { overflow-x:auto; margin:12px 0 0; border:1px solid var(--line); }
+#tenk-table th { cursor:pointer; user-select:none; }
+#tenk-table th[data-order="asc"]::after { content:" B2"; color:var(--muted); }
+#tenk-table th[data-order="desc"]::after { content:" BC"; color:var(--muted); }
+.pager { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0 0; color:var(--muted); font-size:12px; }
+.pager button { border:1px solid var(--line); background:#fff; color:var(--ink); padding:5px 9px; font:inherit; font-size:12px; cursor:pointer; }
+.pager button:disabled { opacity:.35; cursor:default; }
+.pager button:not(:disabled):hover { background:var(--ink); color:#fff; }
 table { width:100%; border-collapse:collapse; font-size:12.5px; font-variant-numeric:tabular-nums; }
 th,td { padding:8px 9px; border-bottom:1px solid #ece8df; text-align:left; vertical-align:middle; }
 th { position:sticky; top:0; z-index:1; background:#f0ede5; color:#3f3f3f; font-size:9.5px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; white-space:nowrap; }
@@ -106,7 +113,7 @@ footer { margin-top:44px; padding-top:16px; border-top:1px solid var(--line); co
   <p class="kicker">29N · Congreso · Municipios</p>
   <h1>La derecha arrasa también municipio a municipio</h1>
   <p class="deck">En la simulación municipal, la derecha tendría mayoría absoluta en 5.413 de los 8.131 municipios (66.6 %); la izquierda (PSOE + FA), en 1.191 (14.6 %). Frente Amplio obtendría al menos un concejal en 1.122 municipios. Es un escenario exigente, sin candidaturas locales ni alianzas.</p>
-  <p class="meta">Resultados provisionales del 29N de 2026 · 99,99 % escrutado · Comparación con 2023 · Población municipal de 2025 · Elaboración: Leire Olmeda</p>
+  <p class="meta">Resultados provisionales del 29N de 2026 · 99,99 % escrutado · Comparación con 2023 · Población municipal de 2025</p>
 
   <h2><span class="num">4.</span>Resultados por municipios</h2>
   <p class="lede">El mapa municipal reproduce y amplifica el patrón provincial: la derecha ocupa la mayor parte del territorio, mientras la izquierda concentra sus mejores resultados en las áreas metropolitanas y en el arco mediterráneo. Frente Amplio tiene una presencia municipal muy desigual: es fuerte en Valencia, Madrid, Barcelona, Alicante, Baleares, Zaragoza, Castellón y Asturias, y casi inexistente en Galicia, Castilla y León, Andalucía y Murcia.</p>
@@ -114,7 +121,7 @@ footer { margin-top:44px; padding-top:16px; border-top:1px solid var(--line); co
   <p class="kicker" style="margin-top:26px">Las claves</p>
   <ol class="keys">
     <li><strong>La derecha tendría mayoría absoluta en dos de cada tres municipios.</strong> Con la simulación, PP + UPN-PP + VOX tienen mayoría absoluta en <strong>5.413 municipios (66.6 %)</strong>; la izquierda (PSOE + FA), en <strong>1.191 (14.6 %)</strong>. En 1.527 municipios (18.8 %) no hay mayoría absoluta de ninguno de los dos bloques.</li>
-    <li><strong>Frente Amplio tendría concejal en 1.122 municipios y 1.703 concejales.</strong> Sus mejores resultados municipales estarían en MADRID (9), BARCELONA (6), VALÈNCIA (6), RIVAS-VACIAMADRID (5), ZARAGOZA (4), PALMA (4), GETAFE (4), ALCORCÓN (4). Por provincias, concentra sus concejales en Valencia/València (437), Madrid (250), Barcelona (234), Alicante/Alacant (185), Balears, Illes (131), Zaragoza (110), Castellón/Castelló (106), Asturias (72).</li>
+    <li><strong>Frente Amplio tendría concejal en 1.122 municipios y 1.703 concejalas o concejales.</strong> Sus mejores resultados municipales estarían en MADRID (9), BARCELONA (6), VALÈNCIA (6), RIVAS-VACIAMADRID (5), ZARAGOZA (4), PALMA (4), GETAFE (4), ALCORCÓN (4). Por provincias, concentra sus concejales en Valencia/València (437), Madrid (250), Barcelona (234), Alicante/Alacant (185), Balears, Illes (131), Zaragoza (110), Castellón/Castelló (106), Asturias (72).</li>
     <li><strong>El PP es el partido con más concejales.</strong> La simulación reparte 67.499 concejales: PP 24.800, PSOE 22.322, VOX 10.084 y Frente Amplio 1.703. La mayoría de la derecha se apoya en PP y VOX; UPN-PP aporta 591.</li>
     <li><strong>La izquierda municipal depende de sus aliados.</strong> Con la definición del informe (PSOE + FA), la izquierda tiene mayoría en 1.191 municipios. Si se suman ERC, EH Bildu, BNG y Adelante Andalucía, la mayoría de izquierda alcanza <strong>2.510 municipios</strong>.</li>
     <li><strong>El voto de Frente Amplio cae en casi todo el mapa.</strong> Los mapas de cambio muestran retrocesos generalizados; las excepciones son municipios de Valencia, Zaragoza y algunas áreas metropolitanas. La caída es especialmente intensa en Andalucía, Galicia, Castilla y León y Murcia.</li>
@@ -161,15 +168,16 @@ footer { margin-top:44px; padding-top:16px; border-top:1px solid var(--line); co
   <div class="table-wrap">
     <table id="tenk-table">
       <thead><tr>
-        <th>Municipio</th><th>Provincia</th><th class="num">Población</th>
-        <th class="num">Part. 2026</th><th class="num">Δ part. (pp)</th>
-        <th class="num">FA 2026</th><th class="num">Δ FA (%)</th>
-        <th class="num">Izq. 2026</th><th class="num">Δ izq. (%)</th>
-        <th class="num">Dcha. 2026</th><th class="num">Δ dcha. (%)</th>
+        <th data-sort="nombre">Municipio</th><th data-sort="prov_name">Provincia</th><th class="num" data-sort="pop25">Población</th>
+        <th class="num" data-sort="pct_part26">Part. 2026</th><th class="num" data-sort="diff_part_pp">? part. (pp)</th>
+        <th class="num" data-sort="pct_fa26">FA 2026</th><th class="num" data-sort="diff_fa_rel">? FA (%)</th>
+        <th class="num" data-sort="pct_left26">Izq. 2026</th><th class="num" data-sort="diff_left_rel">? izq. (%)</th>
+        <th class="num" data-sort="pct_right26">Dcha. 2026</th><th class="num" data-sort="diff_right_rel">? dcha. (%)</th>
       </tr></thead>
       <tbody></tbody>
     </table>
   </div>
+  <div class="pager" id="tenk-pager"></div>
   <p class="small" id="tenk-count"></p>
   <div id="tenk-detail"></div>
 
@@ -433,12 +441,30 @@ const cls = n => n === null || n === undefined ? '' : (n>0?'pos':(n<0?'neg':''))
 const provSet = [...new Set(TENK_ARR.map(x => x.prov_name))].sort((a,b)=>a.localeCompare(b,'es'));
 for (const p of provSet) { const o=document.createElement('option'); o.value=p; o.textContent=p; tenkProv.appendChild(o); }
 
+let tenkPage = 1;
+const TENK_PER_PAGE = 25;
+let tenkSort = { key: 'pop25', dir: -1 };
+
+function sortTenkRows(rows) {
+  const key = tenkSort.key, dir = tenkSort.dir;
+  return rows.sort((a,b) => {
+    const av = a[key], bv = b[key];
+    if (av === null || av === undefined) return 1;
+    if (bv === null || bv === undefined) return -1;
+    if (typeof av === 'string') return dir * av.localeCompare(bv, 'es');
+    return dir * (av - bv);
+  });
+}
 function renderTenkTable() {
   const prov = tenkProv.value;
   const q = norm(tenkSearch.value.trim());
   let rows = TENK_ARR.filter(x => (!prov || x.prov_name === prov) && (!q || norm(x.nombre).includes(q)));
-  rows.sort((a,b) => b.pop25 - a.pop25);
-  tenkTbody.innerHTML = rows.map(x => `<tr data-ine="${x.ine}">
+  sortTenkRows(rows);
+  const totalPages = Math.max(1, Math.ceil(rows.length / TENK_PER_PAGE));
+  tenkPage = Math.min(tenkPage, totalPages);
+  const start = (tenkPage - 1) * TENK_PER_PAGE;
+  const pageRows = rows.slice(start, start + TENK_PER_PAGE);
+  tenkTbody.innerHTML = pageRows.map(x => `<tr data-ine="${x.ine}">
     <td class="provname">${x.nombre}</td><td>${x.prov_name}</td>
     <td class="num">${Number(x.pop25).toLocaleString('es-ES')}</td>
     <td class="num">${pct(x.pct_part26)}</td><td class="num ${cls(x.diff_part_pp)}">${sgn(x.diff_part_pp,' pp')}</td>
@@ -446,19 +472,38 @@ function renderTenkTable() {
     <td class="num">${pct(x.pct_left26)}</td><td class="num ${cls(x.diff_left_rel)}">${sgn(x.diff_left_rel)}</td>
     <td class="num">${pct(x.pct_right26)}</td><td class="num ${cls(x.diff_right_rel)}">${sgn(x.diff_right_rel)}</td>
   </tr>`).join('');
-  tenkCount.textContent = `${rows.length} municipios de más de 10.000 habitantes. Pulsa una fila para abrir la ficha.`;
+  document.getElementById('tenk-pager').innerHTML = `
+    <button type="button" data-page="prev" ${tenkPage <= 1 ? 'disabled' : ''}>Anterior</button>
+    <span>Página ${tenkPage} de ${totalPages} · ${rows.length} municipios</span>
+    <button type="button" data-page="next" ${tenkPage >= totalPages ? 'disabled' : ''}>Siguiente</button>`;
+  tenkCount.textContent = `Mostrando ${pageRows.length} de ${rows.length} municipios de más de 10.000 habitantes. Pulsa una fila para abrir la ficha.`;
 }
 tenkTbody.addEventListener('click', (e) => {
   const tr = e.target.closest('tr[data-ine]');
   if (tr) { renderTenk(tr.dataset.ine); tenkDetail.scrollIntoView({behavior:'smooth', block:'start'}); }
 });
+document.getElementById('tenk-pager').addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-page]');
+  if (!btn) return;
+  tenkPage += btn.dataset.page === 'next' ? 1 : -1;
+  renderTenkTable();
+  document.getElementById('tenk-table').scrollIntoView({behavior:'smooth', block:'start'});
+});
+document.querySelectorAll('#tenk-table th[data-sort]').forEach(th => th.addEventListener('click', () => {
+  const key = th.dataset.sort;
+  tenkSort = { key, dir: tenkSort.key === key ? -tenkSort.dir : (key === 'nombre' || key === 'prov_name' ? 1 : -1) };
+  document.querySelectorAll('#tenk-table th').forEach(h => delete h.dataset.order);
+  th.dataset.order = tenkSort.dir === 1 ? 'asc' : 'desc';
+  tenkPage = 1;
+  renderTenkTable();
+}));
 tenkProv.addEventListener('change', () => {
+  tenkPage = 1;
   renderTenkTable();
   const first = document.querySelector('#tenk-table tbody tr');
   if (first) { renderTenk(first.dataset.ine); }
 });
-tenkSearch.addEventListener('input', renderTenkTable);
-
+tenkSearch.addEventListener('input', () => { tenkPage = 1; renderTenkTable(); });
 function renderTenk(ine) {
   const p = TENK[ine];
   if (!p) return;

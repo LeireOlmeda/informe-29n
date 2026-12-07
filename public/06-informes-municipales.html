@@ -91,7 +91,7 @@ td.num,th.num { text-align:right; white-space:nowrap; }
   <p class="kicker">6 · Informes municipales · 29N 2026</p>
   <h1>Un informe para cada municipio</h1>
   <p class="deck">Elige una provincia y un municipio. La vista previa recoge los resultados locales, la simulación, un mapa de las secciones por voto al Frente Amplio y, en los municipios con diez o más secciones censales, el análisis socioeconómico del apartado 5. El PDF se genera en el navegador, sin descargar datos.</p>
-  <p class="meta">Elaboración: Leire Olmeda · Datos provisionales del 29N 2026 · Comparación con 2023</p>
+  <p class="meta">Datos provisionales del 29N 2026 · Comparación con 2023</p>
 
   <div class="picker">
     <div>
@@ -125,10 +125,11 @@ td.num,th.num { text-align:right; white-space:nowrap; }
     </div>
   </div>
 
-  <p class="small" style="margin-top:22px">Todos los informes incluyen el mapa municipal por secciones: % de voto al Frente Amplio y variación de votos respecto a 2023. Los municipios con menos de 10 secciones añaden solo resultados y simulación; los de 10 o más añaden además la tabla de correlaciones de Pearson. Las correlaciones son ecológicas y, en municipios pequeños, deben leerse con cautela. El mapa se puede ampliar con los botones, la rueda o arrastrando.</p>
+  <p class="small" style="margin-top:22px">Todos los informes incluyen el mapa municipal por secciones: porcentaje de voto al Frente Amplio y variación de votos respecto a 2023. Los municipios con menos de 10 secciones añaden solo resultados y simulación; los de 10 o más añaden además la tabla de correlaciones de Pearson. Las correlaciones son ecológicas y, en municipios pequeños, deben leerse con cautela. El mapa se puede ampliar con los botones, la rueda o arrastrando.</p>
 </div>
 </div>
 
+<script src="assets/config.js"></script>
 <script>
 const ASSETS = /\/borradores\//.test(location.pathname) ? "../assets" : "assets";
 const DATA_VERSION = "20261206b"; // Cambiar al regenerar los JSON para evitar caché antigua.
@@ -368,7 +369,6 @@ function renderReport(payload) {
 
     ${hasSections ? renderSections(m, secs, cols) : ""}
 
-    <div class="pdf-foot">Elaboración: Leire Olmeda · Informe 29N 2026 · Datos provisionales de Congreso y comparación con 2023 · Fuente: Ministerio del Interior, INE y SERPAVI.</div>
   `;
   if (currentMap) {
     drawMunicipalMaps();
@@ -556,7 +556,7 @@ function renderSections(m, secs, cols) {
 function trackPdf(ine, nombre) {
   if (!GOATCOUNTER_CODE) return;
   if (window.goatcounter && window.goatcounter.count) {
-    window.goatcounter.count({ path: `pdf/${ine}`, title: `PDF ${nombre}`, event: true });
+    window.goatcounter.count({ path: `pdf/${ine}`, title: `PDF ${nombre}`, event: true, no_session: true });
   }
 }
 
@@ -633,7 +633,7 @@ async function init() {
 }
 init();
 </script>
-<script src="assets/config.js"></script>
+<div class="pdf-foot" style="margin-top:18px">Elaboraci&oacute;n: Leire Olmeda &middot; Informe 29N 2026 &middot; Datos provisionales de Congreso y comparaci&oacute;n con 2023 &middot; Fuente: Ministerio del Interior, INE y SERPAVI.</div>
 <script src="assets/nav.js" defer></script>
 </body>
 </html>

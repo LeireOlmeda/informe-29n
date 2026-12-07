@@ -12,7 +12,7 @@
     ["02-congreso-totales.html", "2", "Congreso"],
     ["03-congreso-provincias.html", "3", "Provincias"],
     ["04-congreso-municipios.html", "4", "Municipios"],
-    ["04b-fa-detalle.html", "4.3", "FA al detalle"],
+    ["04b-fa-detalle.html", "4.4", "FA al detalle"],
     ["05-congreso-secciones.html", "5", "Secciones"],
     ["06-informes-municipales.html", "6", "PDFs municipales"],
     ["07-senado-totales.html", "7", "Senado"],
@@ -44,8 +44,8 @@
     }
     #site-nav a.item b { color: #b8d856; font-size: 10px; font-weight: 800; }
     #site-nav a.item:hover { background: #2b2b2b; color: #fff; }
-    #site-nav a.item.active { background: #fff; color: #151515; }
-    #site-nav a.item.active b { color: #151515; }
+    #site-nav a.item.active { background: #fff !important; color: #151515 !important; }
+    #site-nav a.item.active b { color: #151515 !important; }
     body { padding-top: 48px !important; }
     html { scroll-padding-top: 58px; }
     @media (max-width: 640px) {

@@ -68,6 +68,9 @@ tbody tr[data-prov] { cursor:pointer; }
 tr.muted { color:#686868; background:#fcfbf7; }
 .prov { pointer-events:all; }
 .provname { font-weight:700; }
+#prov-table th { cursor:pointer; user-select:none; }
+#prov-table th[data-order="asc"]::after { content:" B2"; color:var(--muted); }
+#prov-table th[data-order="desc"]::after { content:" BC"; color:var(--muted); }
 .seats { color:var(--muted); font-size:11px; }
 .pos { color:var(--pos); } .neg { color:var(--neg); }
 .detail-head { display:flex; flex-wrap:wrap; gap:14px 26px; align-items:flex-end; margin:8px 0 12px; padding:14px 16px; background:var(--soft); border:1px solid var(--line); }
@@ -96,7 +99,7 @@ footer { margin-top:44px; padding-top:16px; border-top:1px solid var(--line); co
   <p class="kicker">29N · Congreso · Provincias y mapas</p>
   <h1>El mapa de la derecha: 40 provincias y una mayoría que no depende de los regionalistas</h1>
   <p class="deck">El PP gana en 40 de las 52 provincias; el PSOE resiste en 11 y EH Bildu en Gipuzkoa. Frente Amplio no gana ninguna y solo sube en Valencia y Zaragoza. La izquierda pierde terreno sobre todo en Andalucía y Galicia.</p>
-  <p class="meta">Resultados provisionales del 29N de 2026 · 99,99 % escrutado · Comparación con las generales de 2023 (mesas + CERA) · Mapas SVG con geometrías simplificadas · Elaboración: Leire Olmeda</p>
+  <p class="meta">Resultados provisionales del 29N de 2026 · 99,99 % escrutado · Comparación con las generales de 2023 (mesas + CERA) · Mapas SVG con geometrías simplificadas</p>
 
   <h2><span class="num">3.</span>Resultados por provincia</h2>
   <p class="lede">La lectura provincial confirma el patrón estatal, pero añade un dato clave: el derrumbe de Frente Amplio no es uniforme. En Valencia y Zaragoza sube; en el resto, cae. La izquierda pierde con más fuerza donde el voto progresista estaba más repartido y donde el Partido Popular y VOX concentran su crecimiento.</p>
@@ -151,6 +154,50 @@ footer { margin-top:44px; padding-top:16px; border-top:1px solid var(--line); co
 <tr><td>Tarragona</td><td>COMUNS-FRONT AMPLI</td><td class="num">4,3 %</td><td class="num neg">-54,1 %</td></tr>
 <tr><td>Girona</td><td>COMUNS-FRONT AMPLI</td><td class="num">4,2 %</td><td class="num neg">-52,6 %</td></tr>
 <tr><td>Lleida</td><td>COMUNS-FRONT AMPLI</td><td class="num">2,5 %</td><td class="num neg">-62,1 %</td></tr></tbody>
+      </table>
+    </div>
+  </details>
+  <details class="fold">
+    <summary>Ver las provincias sin alianza territorial de FA</summary>
+    <div class="table-wrap">
+      <table class="mini">
+        <thead><tr><th>Provincia</th><th>Candidatura de FA</th><th class="num">FA 2026</th><th class="num">Δ FA</th></tr></thead>
+        <tbody><tr><td>Asturias</td><td>FRENTE AMPLIU POR ASTURIES</td><td class="num">11,0 %</td><td class="num neg">-19,3 %</td></tr>
+<tr><td>Murcia</td><td>FRENTE AMPLIO</td><td class="num">3,7 %</td><td class="num neg">-54,8 %</td></tr>
+<tr><td>Guadalajara</td><td>FRENTE AMPLIO</td><td class="num">3,7 %</td><td class="num neg">-53,3 %</td></tr>
+<tr><td>Navarra</td><td>FRENTE AMPLIO-FRONTE ZABALA</td><td class="num">3,5 %</td><td class="num neg">-68,6 %</td></tr>
+<tr><td>Córdoba</td><td>FRENTE AMPLIO ANDALUZ</td><td class="num">3,4 %</td><td class="num neg">-72,1 %</td></tr>
+<tr><td>Sevilla</td><td>FRENTE AMPLIO ANDALUZ</td><td class="num">3,0 %</td><td class="num neg">-74,4 %</td></tr>
+<tr><td>Burgos</td><td>FRENTE AMPLIO</td><td class="num">3,0 %</td><td class="num neg">-62,3 %</td></tr>
+<tr><td>Málaga</td><td>FRENTE AMPLIO</td><td class="num">2,8 %</td><td class="num neg">-72,4 %</td></tr>
+<tr><td>Valladolid</td><td>FRENTE AMPLIO</td><td class="num">2,8 %</td><td class="num neg">-65,5 %</td></tr>
+<tr><td>Segovia</td><td>FRENTE AMPLIO</td><td class="num">2,8 %</td><td class="num neg">-62,9 %</td></tr>
+<tr><td>Toledo</td><td>FRENTE AMPLIO</td><td class="num">2,7 %</td><td class="num neg">-62,1 %</td></tr>
+<tr><td>Bizkaia</td><td>FRENTE AMPLIO</td><td class="num">2,7 %</td><td class="num neg">-71,0 %</td></tr>
+<tr><td>Cantabria</td><td>FRENTE AMPLIO</td><td class="num">2,5 %</td><td class="num neg">-67,7 %</td></tr>
+<tr><td>Araba/Álava</td><td>FRENTE AMPLIO-FRONTE ZABALA</td><td class="num">2,5 %</td><td class="num neg">-76,5 %</td></tr>
+<tr><td>Albacete</td><td>FRENTE AMPLIO</td><td class="num">2,4 %</td><td class="num neg">-63,3 %</td></tr>
+<tr><td>Ciudad Real</td><td>FRENTE AMPLIO</td><td class="num">2,4 %</td><td class="num neg">-58,3 %</td></tr>
+<tr><td>Granada</td><td>FRENTE AMPLIO ANDALUZ</td><td class="num">2,3 %</td><td class="num neg">-77,2 %</td></tr>
+<tr><td>Rioja, La</td><td>FRENTE AMPLIO</td><td class="num">2,3 %</td><td class="num neg">-61,8 %</td></tr>
+<tr><td>Badajoz</td><td>FRENTE AMPLIO</td><td class="num">2,2 %</td><td class="num neg">-64,6 %</td></tr>
+<tr><td>Gipuzkoa</td><td>FRENTE AMPLIO</td><td class="num">2,1 %</td><td class="num neg">-76,3 %</td></tr>
+<tr><td>Pontevedra</td><td>FRENTE AMPLIO - FRONTE AMPLA</td><td class="num">2,1 %</td><td class="num neg">-82,6 %</td></tr>
+<tr><td>Cáceres</td><td>FRENTE AMPLIO</td><td class="num">2,1 %</td><td class="num neg">-67,8 %</td></tr>
+<tr><td>León</td><td>FRENTE AMPLIO</td><td class="num">2,1 %</td><td class="num neg">-67,5 %</td></tr>
+<tr><td>Palencia</td><td>FRENTE AMPLIO</td><td class="num">2,0 %</td><td class="num neg">-64,2 %</td></tr>
+<tr><td>Jaén</td><td>FRENTE AMPLIO</td><td class="num">2,0 %</td><td class="num neg">-72,8 %</td></tr>
+<tr><td>Cádiz</td><td>FRENTE AMPLIO ANDALUZ</td><td class="num">2,0 %</td><td class="num neg">-82,0 %</td></tr>
+<tr><td>Ávila</td><td>FRENTE AMPLIO</td><td class="num">1,8 %</td><td class="num neg">-62,4 %</td></tr>
+<tr><td>Cuenca</td><td>FRENTE AMPLIO</td><td class="num">1,8 %</td><td class="num neg">-65,4 %</td></tr>
+<tr><td>Salamanca</td><td>FRENTE AMPLIO</td><td class="num">1,8 %</td><td class="num neg">-65,1 %</td></tr>
+<tr><td>Huelva</td><td>FRENTE AMPLIO ANDALUZ</td><td class="num">1,7 %</td><td class="num neg">-80,6 %</td></tr>
+<tr><td>Coruña, A</td><td>FRENTE AMPLIO-FRONTE AMPLA</td><td class="num">1,7 %</td><td class="num neg">-84,9 %</td></tr>
+<tr><td>Zamora</td><td>FRENTE AMPLIO</td><td class="num">1,7 %</td><td class="num neg">-68,7 %</td></tr>
+<tr><td>Soria</td><td>FRENTE AMPLIO</td><td class="num">1,4 %</td><td class="num neg">-56,0 %</td></tr>
+<tr><td>Almería</td><td>FRENTE AMPLIO</td><td class="num">1,4 %</td><td class="num neg">-76,1 %</td></tr>
+<tr><td>Lugo</td><td>FRENTE AMPLIO-FRONTE AMPLA</td><td class="num">0,8 %</td><td class="num neg">-84,9 %</td></tr>
+<tr><td>Ourense</td><td>FRENTE AMPLIO-FRONTE AMPLA</td><td class="num">0,7 %</td><td class="num neg">-87,1 %</td></tr></tbody>
       </table>
     </div>
   </details>
@@ -464,6 +511,30 @@ filter.addEventListener('input', () => {
 });
 select.value = '28';
 renderProvince('28');
+
+// Ordenaci?n de la tabla provincial.
+const provTable = document.getElementById('prov-table');
+const provHeaders = [...provTable.querySelectorAll('thead th')];
+function sortValue(td) {
+  const raw = td.textContent.trim();
+  if (raw === '?' || raw === '') return -Infinity;
+  const n = Number(raw.replace(/\./g, '').replace(',', '.').replace(/[^0-9.+-]/g, ''));
+  return Number.isNaN(n) ? raw.toLocaleLowerCase('es') : n;
+}
+provHeaders.forEach((th, idx) => th.addEventListener('click', () => {
+  const dir = th.dataset.order === 'asc' ? -1 : 1;
+  provHeaders.forEach(h => delete h.dataset.order);
+  th.dataset.order = dir === 1 ? 'asc' : 'desc';
+  const tbody = provTable.querySelector('tbody');
+  const rows = [...tbody.querySelectorAll('tr')];
+  rows.sort((a, b) => {
+    const av = sortValue(a.children[idx]), bv = sortValue(b.children[idx]);
+    if (av < bv) return -dir;
+    if (av > bv) return dir;
+    return 0;
+  });
+  rows.forEach(r => tbody.appendChild(r));
+}));
 
 // Zoom y arrastre para los seis mapas provinciales.
 document.querySelectorAll('.map-card').forEach(card => {
